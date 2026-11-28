@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireUser } from '@/lib/auth/requireUser'
-import { scheduleCrmSync } from '@/lib/notion/syncCrmAccount'
 
 const FIRST_NAME_MAX = 40
 const FIRST_NAME_RE = /^[\p{L}\p{N}\s'-]*$/u
@@ -44,12 +43,10 @@ export async function GET(req: NextRequest) {
         created_at: new Date().toISOString(),
       }
 
-      scheduleCrmSync(authUser.id)
 
       return NextResponse.json(defaultProfile)
     }
 
-    scheduleCrmSync(authUser.id)
     return NextResponse.json(profile)
   } catch (err) {
     console.error('[Profile API error]', err)
@@ -125,7 +122,6 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    scheduleCrmSync(authUser.id)
     return NextResponse.json(updatedProfile)
   } catch (err) {
     console.error('[Profile update API error]', err)

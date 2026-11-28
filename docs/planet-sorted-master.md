@@ -32,6 +32,31 @@
 
 ## Executive Summary
 
+**28 November 2026 — separate projects, one SOR7ED membership:** Planet Sorted
+is a public website and has no signup or website account. A visitor requesting
+a member tool/protocol signs into the separate SOR7ED account, which includes
+the button, extension, saved library and mobile app. The owner's final direction
+is to retain the button's existing member database and transfer the old website
+member records into it; do not move the button database to Supabase or merge
+these repositories/projects.
+
+The legacy `/api/auth/start` creator is retired with a SOR7ED-account handoff.
+The old Supabase contacts are transferred server-to-server through the existing
+purpose-bound relay, under a manually invoked, main-only GitHub OIDC workflow.
+An audit operation is read-only; import is transactional and rerunnable. No
+WhatsApp messages are sent, no opt-out is cleared, no unverified contact merges
+accounts, and missing-owner saves are preserved separately. Source data remains
+intact for recovery. The existing Notion job now reads canonical button members,
+with stable Button User IDs, original Notion page IDs and deletion tombstones.
+Legacy account callbacks/profile changes no longer write a competing CRM view.
+
+Source audit: 25 legacy Auth records, 5 profiles, 21 saves (19 have a known Auth
+owner; 2 have no matching owner). Before transfer completion, these are audited
+source counts, not a claim that all records have moved. See the Button repo's
+`docs/member-database-consolidation.md` and this repo's `migrate-members.yml`
+workflow for execution and verification. Production run results are recorded
+only after the deployed audit/import succeeds.
+
 **25 November 2026 — new shared hero video:** Replace the previous white hero
 loop with the owner's uploaded yellow scribble loop, also used on the SOR7ED
 homepage and Links page. Display it at 192px desktop and 144px mobile; the matching

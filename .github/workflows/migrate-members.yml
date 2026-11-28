@@ -1,0 +1,26 @@
+name: Move legacy members to the SOR7ED button
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Audit or import legacy members without sending messages
+        type: choice
+        options: [audit, import]
+        default: audit
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: sor7ed-legacy-member-transfer
+  cancel-in-progress: false
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/migrate-members.py
+        env:
+          MEMBER_MIGRATION_MODE: ${{ inputs.mode }}
