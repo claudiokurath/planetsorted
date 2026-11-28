@@ -1,4 +1,3 @@
-import { scheduleCrmSync } from '@/lib/notion/syncCrmAccount'
 import { NextRequest, NextResponse } from 'next/server'
 import { requireUser } from '@/lib/auth/requireUser'
 import { hashOtp } from '@/lib/crypto/tokens'
@@ -45,7 +44,6 @@ export async function POST(req: NextRequest) {
     switch (outcome) {
       case 'verified':
         try {
-          scheduleCrmSync(authUser.id)
         } catch {
           // Verification has committed. A background scheduling failure must
           // not present it as failed; CRM reconciliation can retry separately.

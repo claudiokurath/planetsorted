@@ -32,28 +32,30 @@
 
 ## Executive Summary
 
-**28 November 2026 — one member database (owner decision; migration pending):**
-All SOR7ED products must use one authoritative member/account store. Target the
-existing SOR7ED Supabase Postgres project while retaining the Button API as the
-single account authority and preserving its current member IDs, login and
-WhatsApp rules. Notion is the CRM projection, not a second membership system.
-This supersedes earlier statements that separate customer databases are the
-intended permanent architecture. It does not claim that the data has moved.
+**28 November 2026 — separate projects, one SOR7ED membership:** Planet Sorted
+is a public website and has no signup or website account. A visitor requesting
+a member tool/protocol signs into the separate SOR7ED account, which includes
+the button, extension, saved library and mobile app. The owner's final direction
+is to retain the button's existing member database and transfer the old website
+member records into it; do not move the button database to Supabase or merge
+these repositories/projects.
 
-The live audit found 25 legacy Supabase Auth accounts, 5 profiles and 21 saved
-items; tool-run and assessment-history counts were zero. The existing CRM job
-still reads only those legacy Auth accounts, so it does not prove that new
-Button signups reach Notion. The old `/api/auth/start` account creator remains
-present and must be retired with a tested recovery path during consolidation.
+The legacy `/api/auth/start` creator is retired with a SOR7ED-account handoff.
+The old Supabase contacts are transferred server-to-server through the existing
+purpose-bound relay, under a manually invoked, main-only GitHub OIDC workflow.
+An audit operation is read-only; import is transactional and rerunnable. No
+WhatsApp messages are sent, no opt-out is cleared, no unverified contact merges
+accounts, and missing-owner saves are preserved separately. Source data remains
+intact for recovery. The existing Notion job now reads canonical button members,
+with stable Button User IDs, original Notion page IDs and deletion tombstones.
+Legacy account callbacks/profile changes no longer write a competing CRM view.
 
-The Button and legacy `public.users` / `public.saved_items` schemas conflict.
-Do not point the existing Button migrations at public Supabase tables. Stage
-the canonical schema, verified identity mapping, backups, data copy, CRM
-reconciliation and coordinated writer cutover first. Preserve opt-outs and
-deleted Notion contact identities. No live customer records or credentials
-were moved during this audit; usable source-database access remains blocked.
-The executable read-only preflight and detailed cutover criteria are in the
-Button repository at `docs/member-database-consolidation.md`.
+Source audit: 25 legacy Auth records, 5 profiles, 21 saves (19 have a known Auth
+owner; 2 have no matching owner). Before transfer completion, these are audited
+source counts, not a claim that all records have moved. See the Button repo's
+`docs/member-database-consolidation.md` and this repo's `migrate-members.yml`
+workflow for execution and verification. Production run results are recorded
+only after the deployed audit/import succeeds.
 
 **25 November 2026 — new shared hero video:** Replace the previous white hero
 loop with the owner's uploaded yellow scribble loop, also used on the SOR7ED
