@@ -18,9 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+      - name: Load only the worker at this trusted commit
+        shell: bash
+        run: |
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir -p scripts
+          curl --fail --silent --show-error --retry 3 \
+            "https://raw.githubusercontent.com/claudiokurath/planetsorted/$GITHUB_SHA/scripts/migrate-members.py" \
+            --output scripts/migrate-members.py
       - run: python3 scripts/migrate-members.py
         env:
           MEMBER_MIGRATION_MODE: ${{ inputs.mode }}
