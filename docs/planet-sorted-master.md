@@ -50,12 +50,23 @@ intact for recovery. The existing Notion job now reads canonical button members,
 with stable Button User IDs, original Notion page IDs and deletion tombstones.
 Legacy account callbacks/profile changes no longer write a competing CRM view.
 
-Source audit: 25 legacy Auth records, 5 profiles, 21 saves (19 have a known Auth
-owner; 2 have no matching owner). Before transfer completion, these are audited
-source counts, not a claim that all records have moved. See the Button repo's
-`docs/member-database-consolidation.md` and this repo's `migrate-members.yml`
-workflow for execution and verification. Production run results are recorded
-only after the deployed audit/import succeeds.
+**Production verification, 28 November 2026 at 16:43 UTC/London:** 25 legacy
+members were transferred to the existing button database (24 new records,
+1 verified link to an existing member). Nineteen owned saves entered member
+history and 2 ownerless records were preserved separately. A repeat import
+created no members or saves and recognized all 25/21 source records. No messages
+were sent. Source data remains intact for recovery; CRM reads button members.
+
+Canonical Notion reconciliation updated 11 contacts, preserved 18 removed pages
+and had 0 failures. An existing page was read back with Button User ID and the
+new Last Synced timestamp. Specific member identification requires a signup
+email or WhatsApp number rather than a name-only match.
+The old signup POST was checked live and returned 410 with the SOR7ED account
+URL. The projects remain separate and Planet Sorted has no public signup.
+
+Evidence: Actions runs 46166463565 (audit), 46166538283 (import), 46166646223
+(repeat), 46166648679 (CRM). Workflow checkout was corrected in PR 130; compact
+Notion IDs were supported in the button's PR 46 before applying the transfer.
 
 **25 November 2026 — new shared hero video:** Replace the previous white hero
 loop with the owner's uploaded yellow scribble loop, also used on the SOR7ED

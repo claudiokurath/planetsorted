@@ -1,4 +1,4 @@
-name: Reconcile Supabase accounts with Notion CRM
+name: Sync SOR7ED members with Notion CRM
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
@@ -35,5 +35,5 @@ jobs:
               "https://raw.githubusercontent.com/claudiokurath/planetsorted/$GITHUB_SHA/scripts/$script" \
               --output "scripts/$script"
           done
-      - name: Reconcile Supabase accounts into Notion CRM
+      - name: Reconcile SOR7ED button members into Notion CRM
         run: python3 scripts/reconcile-crm.py
