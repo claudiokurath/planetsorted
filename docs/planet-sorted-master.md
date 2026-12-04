@@ -32,6 +32,8 @@
 
 ## Executive Summary
 
+**4 December 2026 — homepage explainer:** The owner-supplied 28-second Planet Sorted video appears below the existing homepage hero. Native playback controls, a still poster and no autoplay keep playback optional; audio starts muted. The separate button explainer belongs only on sor7ed.com/links.
+
 **28 November 2026 — separate projects, one SOR7ED membership:** Planet Sorted
 is a public website and has no signup or website account. A visitor requesting
 a member tool/protocol signs into the separate SOR7ED account, which includes
