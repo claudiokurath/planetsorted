@@ -214,7 +214,9 @@ async function syncPageFromNotion(page: any, sourceType: 'Article' | 'Tool') {
         cta: getText(props['CTA']),
         protocol: getText(props['Protocol']),
         gamma_url: getUrl(props['Protocol Gamma']),
-        blog_gamma_url: getUrl(getNotionProperty(props, 'Blog Post Gamma')),
+        // One public "Gamma" property for guidebooks and tools (4 Dec 2026);
+        // "Blog Post Gamma" is read only as a fallback until it is removed.
+        blog_gamma_url: publicGamma(props),
         audio_url: getUrl(props['Deep Dive']),
         read_time: getText(props['Read Time']),
         seo_title: getText(props['SEO Title']),
@@ -224,10 +226,10 @@ async function syncPageFromNotion(page: any, sourceType: 'Article' | 'Tool') {
         title: getText(props['Title']) || getText(props['Name']),
         category: mapCategory(props['Category']?.select?.name ?? props['Category 1']?.select?.name),
         cta: getText(props['CTA']) || (props['CTA Text']?.select?.name ?? ''),
-        // Tools carry a single "Gamma" property. It holds either a share
-        // link or the whole <iframe> snippet from Gamma's embed dialog —
-        // gammaEmbedUrl normalises both, so store what Notion has verbatim.
-        gamma_url: getUrl(props['Gamma']),
+        // "Gamma" holds either a share link or the whole <iframe> snippet from
+        // Gamma's embed dialog — gammaEmbedUrl normalises both, so store what
+        // Notion has verbatim.
+        gamma_url: publicGamma(props),
       }
 
   const { error } = await getSupabase().from('protocols').upsert(row, { onConflict: 'slug' })
@@ -283,6 +285,11 @@ async function syncCoverImage(slug: string, notionUrl: string): Promise<string> 
 function mapCategory(category?: string): string {
   if (!category) return ''
   return LEGACY_CATEGORIES[category] ?? category
+}
+
+/** The public Gamma deck: "Gamma", falling back to the retired "Blog Post Gamma". */
+function publicGamma(props: Record<string, any>): string | null {
+  return getUrl(getNotionProperty(props, 'Gamma')) ?? getUrl(getNotionProperty(props, 'Blog Post Gamma'))
 }
 
 function getUrl(prop: any): string | null {
