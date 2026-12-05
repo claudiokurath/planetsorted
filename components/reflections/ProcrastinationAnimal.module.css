@@ -10,8 +10,8 @@
 .card .eyebrow { color: #FFBA2E; font-size: .875rem; letter-spacing: .1em; text-transform: uppercase; }
 .card .note { font-size: .9375rem; color: #b5b5b5; }
 .intro { max-width: 48ch; }
-.animalRow { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
-.animalRow span { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid #FFBA2E66; font-size: 2rem; }
+.animalRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 292px; gap: 10px; margin: 28px 0; }
+.animalRow span { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border: 1px solid #FFBA2E66; font-size: 2rem; }
 .primary { min-height: 52px; padding: 14px 22px; border: 2px solid #FFBA2E; border-radius: 6px; background: #FFBA2E; color: #000; font: inherit; font-weight: 600; cursor: pointer; }
 .primary:hover:not(:disabled) { background: #fff; border-color: #fff; }
 .primary:disabled { opacity: .45; cursor: not-allowed; }
@@ -38,4 +38,4 @@
 .breakdown { margin: 28px 0; }
 .scoreRow { display: grid; grid-template-columns: minmax(80px, 1fr) 2fr auto; align-items: center; gap: 14px; margin: 16px 0; font-size: 1rem; }
 .scoreTrack { height: 8px; background: #383838; }
-@media (max-width: 400px) { .page { padding-inline: 14px; } .card { padding: 22px 18px; } .scoreRow { grid-template-columns: 1fr auto; gap: 8px; } .scoreTrack { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 400px) { .card h1 { font-size: clamp(1.9rem, 9.4vw, 2.5rem); } .page { padding-inline: 14px; } .card { padding: 22px 18px; } .scoreRow { grid-template-columns: 1fr auto; gap: 8px; } .scoreTrack { grid-column: 1 / -1; grid-row: 2; } }
