@@ -32,6 +32,8 @@
 
 ## Executive Summary
 
+**5 December 2026 — Procrastination Animal:** `/procrastination-animal` is a free, browser-only six-question reflection linked from Quizzes and tools. It retains the owner-supplied Bear, Magpie, Possum and Squirrel copy, one-point answer counts and earliest-selected tie resolution. Black/charcoal, #FFBA2E and uppercase Anton match the site. No login, storage, account creation or message delivery is added.
+
 **4 December 2026 — homepage explainer:** The owner-supplied 28-second Planet Sorted video appears below the existing homepage hero. Native playback controls, a still poster and no autoplay keep playback optional; audio starts muted. The separate button explainer belongs only on sor7ed.com/links.
 
 **28 November 2026 — separate projects, one SOR7ED membership:** Planet Sorted
