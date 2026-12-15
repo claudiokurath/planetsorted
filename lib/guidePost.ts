@@ -13,7 +13,7 @@
  *   Letter arrives             optional "Centre: Big | small" and "Caption: ..." lines,
  *   *Short relief*             ended by a blank line or [/LOOP]
  *   **bold**, *italic*, [link](https://...) work inside any paragraph
- * The last plain paragraph becomes the larger closing line.
+ * A short last paragraph (25 words or fewer) becomes the larger closing line.
  */
 
 export type GuideBlock =
@@ -154,7 +154,8 @@ export function parseGuidePost(source: string | null | undefined): GuidePost {
   endList(); endTldr()
 
   const last = blocks[blocks.length - 1]
-  if (last && (last.kind === 'p' || last.kind === 'beat')) blocks[blocks.length - 1] = { kind: 'close', text: last.text }
+  // A short last line becomes the larger closing line; a long paragraph stays as it is.
+  if (last && (last.kind === 'p' || last.kind === 'beat') && words(last.text) <= 25) blocks[blocks.length - 1] = { kind: 'close', text: last.text }
 
   return { blocks, minutes: Math.max(1, Math.round(totalWords / 220)) }
 }

@@ -206,7 +206,7 @@ async function syncPageFromNotion(page: any, sourceType: 'Article' | 'Tool') {
     sharedRow.cover_image = coverImage
   }
 
-  if (sourceType === 'Article') {
+  {
     const deepDiveAudio = await getDeepDiveAudio(slug, props['Deep Dive Audio'])
     if (deepDiveAudio !== undefined) sharedRow.deep_dive_audio_url = deepDiveAudio
   }

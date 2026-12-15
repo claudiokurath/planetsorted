@@ -28,7 +28,16 @@
 .s7g-cover img { display: block; width: 100%; height: auto; border-radius: 14px; }
 .s7g-title { max-width: 680px; margin: 16px auto 0; padding: 0 24px; font: 400 clamp(2.2rem, 6vw, 3.6rem)/1 var(--display); text-transform: uppercase; }
 
-/* deep dive player */
+/* title card when there is no cover image */
+.s7g-titlecard { max-width: 632px; margin: 8px auto 0; background: var(--y); color: #000; border-radius: 14px; padding: 40px 28px 36px; }
+@media (max-width: 680px) { .s7g-titlecard { margin: 8px 24px 0; } }
+.s7g-titlecard-tag { display: inline-block; font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; background: #000; color: var(--y); padding: 6px 10px; margin: 0 0 16px; }
+.s7g-titlecard h1 { font: 400 clamp(2.4rem, 7vw, 4rem)/.98 var(--display); text-transform: uppercase; text-wrap: balance; margin: 0; color: #000; }
+
+/* two-colour heading outside an article */
+.s7g-h { font: 400 clamp(1.6rem, 2.8vw, 2.2rem)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; margin: 30px 0 10px; color: #fff; }
+
+/* audio player */
 .s7g-pod { max-width: 632px; margin: 16px auto 0; background: #fff; color: #000; display: flex; align-items: center; gap: 18px; padding: 18px 20px; border-radius: 14px; }
 @media (max-width: 680px) { .s7g-pod { margin: 16px 24px 0; } }
 .s7g-pod-play { flex: none; width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--y); color: #000; display: grid; place-items: center; cursor: pointer; transition: transform 180ms; }
@@ -50,7 +59,7 @@
 .s7g-article { max-width: 680px; margin: 0 auto; padding: 24px 24px 8px; }
 .s7g-article p { color: #fff; max-width: 62ch; margin: 0 0 8px; text-wrap: pretty; }
 .s7g-article strong { font-weight: 500; }
-.s7g-article h2 { font: 400 clamp(1.6rem, 2.8vw, 2.2rem)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; margin: 30px 0 10px; color: #fff; }
+.s7g-article h2, .s7g-article h3 { font: 400 clamp(1.6rem, 2.8vw, 2.2rem)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; margin: 30px 0 10px; color: #fff; }
 .s7g-beat { font-weight: 400; }
 .s7g-lab { font: 400 11px/1.5 var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--y) !important; margin: 0 0 8px !important; }
 .s7g-tldr { background: #000; border: 1px solid var(--y); border-radius: 14px; padding: 18px 22px 10px; margin-bottom: 4px; }

@@ -20,8 +20,8 @@ function waveform(seedText: string) {
   })
 }
 
-/** The deep dive: a podcast-style NotebookLM episode played from the site's own storage. */
-export function DeepDivePlayer({ src, title }: { src: string; title: string }) {
+/** The spoken version of a page (Notion "Deep Dive Audio"), played inline. */
+export function AudioPlayer({ src, title }: { src: string; title: string }) {
   const audio = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const [current, setCurrent] = useState(0)
@@ -83,15 +83,15 @@ export function DeepDivePlayer({ src, title }: { src: string; title: string }) {
   }
 
   return (
-    <section className={`s7g-pod${playing ? ' s7g-pod-on' : ''}`} aria-label="The deep dive, audio">
+    <section className={`s7g-pod${playing ? ' s7g-pod-on' : ''}`} aria-label={`Listen to ${title}`}>
       <audio ref={audio} src={src} preload="metadata" />
-      <button type="button" className="s7g-pod-play" onClick={toggle} aria-label={playing ? 'Pause the deep dive' : 'Play the deep dive'}>
+      <button type="button" className="s7g-pod-play" onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}>
         {playing
           ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" /></svg>
           : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>}
       </button>
       <div className="s7g-pod-main">
-        <p className="s7g-pod-lab">The deep dive <span>· Podcast</span></p>
+        <p className="s7g-pod-lab">Listen{duration ? <span> · {Math.max(1, Math.round(duration / 60))} min</span> : null}</p>
         <p className="s7g-pod-title">Rather listen? Press play.</p>
         <div
           className="s7g-pod-wave"

@@ -4,7 +4,7 @@ import { LiveContentRefresh } from '@/components/LiveContentRefresh'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { createServerClient } from '@/lib/supabase/server'
-import { GuideArticle } from '@/components/guide/GuideArticle'
+import { ContentPage } from '@/components/page/ContentPage'
 import type { Protocol } from '@/lib/types/database'
 
 interface Props {
@@ -71,6 +71,6 @@ export default async function ArticlePage({ params }: Props) {
   return <>
     <LiveContentRefresh />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson(contentStructuredData(item.title, description || '', `/guidebooks/${slug}`, 'Article', item.cover_image)) }} />
-    <GuideArticle slug={slug} title={item.title} body={item.problem ?? null} coverImage={item.cover_image} audioUrl={audioUrl} />
+    <ContentPage kind="guide" slug={slug} title={item.title} body={item.problem ?? null} coverImage={item.cover_image} audioUrl={audioUrl} />
   </>
 }
