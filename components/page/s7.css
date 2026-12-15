@@ -71,6 +71,27 @@
 .s7g-alert { background: #fff; color: #000; border: 3px solid var(--y); border-radius: 14px; padding: 18px 20px; margin: 14px 0; }
 .s7g-alert p, .s7g-alert li { color: #000 !important; }
 
+/* Guides and Tools lists inside the frame */
+.s7g-catalog { max-width: 632px; margin: 24px auto; }
+@media (max-width: 680px) { .s7g-catalog { margin: 24px; } }
+.s7g-catalog > .s7g-h { margin-top: 8px; }
+.s7g .sorted-catalog-browser, .s7g #collection-content { width: 100%; }
+.s7g #collection-heading { font: 400 clamp(1.6rem, 2.8vw, 2.2rem)/1.05 var(--display); }
+.s7g .sorted-catalog-filters { justify-content: flex-start; }
+.s7g .sorted-catalog-filters button { border: 2px solid #fff; border-radius: 999px; color: #fff; font: 400 14px var(--ui); }
+.s7g .sorted-catalog-filters button[aria-pressed="true"] { background: var(--y); border-color: var(--y); color: #000; }
+.s7g .sorted-catalog-count { text-align: left; color: var(--y); }
+.s7g .sorted-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 560px) { .s7g .sorted-guide-grid { grid-template-columns: 1fr; } }
+.s7g .sorted-guide-book { background: #fff; border: 2px solid #fff; border-radius: 14px; overflow: hidden; transition: background 160ms, border-color 160ms; }
+.s7g .sorted-guide-book:hover, .s7g .sorted-guide-book:focus-within { background: var(--y); border-color: var(--y); }
+.s7g .sorted-guide-book > a { min-height: 0; aspect-ratio: auto; padding: 0 0 18px; gap: 10px; color: #000; }
+.s7g .sorted-guide-book .sorted-preview-cover { aspect-ratio: 16 / 10; object-fit: cover; background: var(--y); }
+.s7g .sorted-guide-book__category, .s7g .sorted-guide-grid .sorted-guide-book h3, .s7g .sorted-guide-book p.sorted-guide-book__intro, .s7g .sorted-guide-book__arrow { padding: 0 18px; color: #000; }
+.s7g .sorted-guide-grid .sorted-guide-book h3 { font-size: 1.4rem; line-height: 1.08; }
+.s7g .sorted-guide-book > a:focus-visible { outline: 2px solid #000; outline-offset: -6px; }
+.s7g .sorted-catalog-empty { border: 2px solid #fff; border-radius: 14px; }
+
 /* two-colour heading outside an article */
 .s7g-h { font: 400 clamp(1.6rem, 2.8vw, 2.2rem)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; margin: 30px 0 10px; color: #fff; }
 
@@ -158,3 +179,60 @@
 
 @media (prefers-reduced-motion: reduce) { .s7g *, .s7g *::before { transition: none !important; } }
 @media print { .s7g-bar, .s7g-pod { display: none; } .s7g, .s7g * { background: #fff !important; color: #000 !important; } }
+
+/* Yellow preview cards for the Guides, Tools and category lists
+   (design: "PLANET SOR7ED — all tools and guides", 15 Dec 2026). */
+.s7p-grid { max-width: 632px; margin: 0 auto; display: grid; gap: 18px; }
+.s7p-card { position: relative; display: flex; flex-direction: column; aspect-ratio: 8 / 5; container-type: inline-size; background: #FDBA2F; color: #111; border: 3px solid #111; border-radius: 8px; overflow: hidden; isolation: isolate; text-decoration: none !important; padding: 6.6% 6.6% 5.8%; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+.s7g a.s7p-card, .s7g a.s7p-card:hover { color: #111; }
+.s7p-card:hover, .s7p-card.is-on { transform: translate(-4px, -6px); box-shadow: 10px 12px 0 0 #fff; }
+.s7p-card:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.s7p-tag { align-self: flex-start; background: #111; color: #FDBA2F; font: 600 max(10px, 1.8cqw)/1 var(--font-jost), sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: max(5px, 1.1cqw) max(8px, 1.7cqw); }
+.s7p-h { width: 54cqw; margin: max(8px, 2.6cqw) 0 0; font: 400 max(24px, 8cqw)/.98 var(--font-anton), sans-serif; text-transform: uppercase; color: #111; text-wrap: balance; transition: font-size .4s cubic-bezier(.2,.8,.2,1); }
+.s7p-long .s7p-h { font-size: max(22px, 6.6cqw); }
+.s7p-text { display: grid; width: 52cqw; margin-top: max(8px, 2cqw); }
+.s7p-sub, .s7p-intro { grid-area: 1 / 1; color: #111; font: 300 max(14px, 2.5cqw)/1.35 var(--font-guide-body), 'Roboto', sans-serif; }
+.s7p-sub { transition: opacity .25s, transform .35s; }
+.s7p-intro { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; opacity: 0; transform: translateY(2cqw); font-size: max(13px, 2.3cqw); transition: opacity .35s .08s, transform .45s .08s; }
+.s7p-cta { margin-top: auto; padding-top: 12px; display: flex; align-items: center; gap: max(10px, 2.8cqw); }
+.s7p-pill { background: #111; color: #fff; font: 400 max(14px, 2.8cqw)/1 var(--font-anton), sans-serif; text-transform: uppercase; padding: max(9px, 1.75cqw) max(14px, 2.8cqw); border-radius: 999px; display: flex; gap: max(8px, 1.7cqw); align-items: center; }
+.s7p-pill b { color: #FDBA2F; font: 500 max(13px, 2.5cqw)/1 var(--font-jost), sans-serif; display: inline-block; transition: transform .35s; }
+.s7p-aside { font: 400 max(12px, 1.85cqw) var(--font-jost), sans-serif; color: #111; transition: opacity .3s; }
+.s7p-art { position: absolute; right: -2.5cqw; top: 9cqw; width: 45cqw; height: 45cqw; z-index: -1; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.s7p-art svg { width: 100%; height: 100%; overflow: visible; }
+.s7p-art svg > * { transform-box: view-box; transform-origin: 250px 250px; }
+/* hover or in view on a phone: headline tightens, intro rises in, the drawing wakes up */
+.s7p-card:is(:hover, .is-on) .s7p-h { font-size: max(22px, 6.4cqw); }
+.s7p-card.s7p-long:is(:hover, .is-on) .s7p-h { font-size: max(20px, 5.4cqw); }
+.s7p-card:is(:hover, .is-on) .s7p-sub { opacity: 0; transform: translateY(-1.5cqw); }
+.s7p-card:is(:hover, .is-on) .s7p-intro { opacity: 1; transform: none; }
+.s7p-card:is(:hover, .is-on) .s7p-pill b { transform: translateX(.9cqw); }
+.s7p-card:is(:hover, .is-on) .s7p-aside { opacity: 0; }
+.s7p-card:is(:hover, .is-on) .s7p-art { transform: scale(1.06) rotate(-2deg); }
+/* idle motion, livelier on hover */
+.s7p-art svg { animation: var(--s7p-anim) 6s ease-in-out infinite; }
+.s7p-card:is(:hover, .is-on) .s7p-art svg { animation-duration: 1.6s; }
+.s7p-m-bob { --s7p-anim: s7p-bob } .s7p-m-shake { --s7p-anim: s7p-shake } .s7p-m-spin { --s7p-anim: s7p-spin } .s7p-m-tilt { --s7p-anim: s7p-tilt }
+.s7p-m-pulse { --s7p-anim: s7p-pulse } .s7p-m-blink { --s7p-anim: s7p-blink } .s7p-m-flip { --s7p-anim: s7p-flip } .s7p-m-wobble { --s7p-anim: s7p-wobble }
+.s7p-m-swing { --s7p-anim: s7p-swing } .s7p-m-drop { --s7p-anim: s7p-drop } .s7p-m-shuffle { --s7p-anim: s7p-shuffle }
+@keyframes s7p-bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4%) } }
+@keyframes s7p-shake { 0%, 70%, 100% { transform: rotate(0) } 75% { transform: rotate(-5deg) } 80% { transform: rotate(5deg) } 85% { transform: rotate(-4deg) } 90% { transform: rotate(3deg) } }
+@keyframes s7p-spin { 0%, 60% { transform: rotate(0) } 100% { transform: rotate(-12deg) } }
+@keyframes s7p-tilt { 0%, 100% { transform: rotate(-4deg) } 50% { transform: rotate(5deg) } }
+@keyframes s7p-pulse { 0%, 100% { transform: scale(1) } 15% { transform: scale(1.07) } 30% { transform: scale(.98) } 45% { transform: scale(1.04) } }
+@keyframes s7p-blink { 0%, 45%, 55%, 65%, 100% { opacity: 1 } 50%, 60% { opacity: .35 } }
+@keyframes s7p-flip { 0%, 40% { transform: rotate(0) } 60%, 100% { transform: rotate(180deg) } }
+@keyframes s7p-wobble { 0%, 100% { transform: translateX(0) rotate(0) } 25% { transform: translateX(-3%) rotate(-4deg) } 75% { transform: translateX(3%) rotate(4deg) } }
+@keyframes s7p-swing { 0%, 100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
+@keyframes s7p-drop { 0% { transform: translateY(-6%) } 40% { transform: translateY(2%) } 55% { transform: translateY(-1%) } 70%, 100% { transform: translateY(0) } }
+@keyframes s7p-shuffle { 0%, 100% { transform: rotate(0) translateX(0) } 30% { transform: rotate(-3deg) translateX(-2%) } 60% { transform: rotate(2deg) translateX(2%) } }
+/* The Tone Check moves its own parts instead */
+.s7p-m-tone svg, .s7p-card:is(:hover, .is-on) .s7p-m-tone svg { animation: none; }
+.s7p-m-tone .tb1 { transform-origin: 320px 160px; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.s7p-m-tone .tpz { transform-origin: 210px 307px; }
+.s7p-card:is(:hover, .is-on) .s7p-m-tone .tb1 { transform: translate(12px, -12px) rotate(3deg); }
+.s7p-card:is(:hover, .is-on) .s7p-m-tone .tpz { animation: s7p-tpulse 1.2s ease-in-out infinite; }
+@keyframes s7p-tpulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.12) } }
+/* On narrow phones give the text more room. */
+@media (max-width: 560px) { .s7p-card { aspect-ratio: auto; min-height: 300px; } .s7p-h, .s7p-text { width: 60cqw; } .s7p-art { top: auto; bottom: 18%; width: 42cqw; height: 42cqw; } }
+@media (prefers-reduced-motion: reduce) { .s7p-card, .s7p-card *, .s7p-art svg { animation: none !important; transition: none !important; } }
