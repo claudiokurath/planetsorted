@@ -96,7 +96,7 @@ export function S7Page({ children, backHref, backLabel, minutes }: { children: R
 }
 
 /** The cover image is the visible title; without one, a yellow title card stands in. */
-export function S7Cover({ src, title, eyebrow }: { src?: string | null; title: string; eyebrow?: string }) {
+export function S7Cover({ src, title, eyebrow, lede }: { src?: string | null; title: string; eyebrow?: string; lede?: ReactNode }) {
   const cover = coverSource(src ?? null)
   if (cover) return (
     <>
@@ -111,6 +111,7 @@ export function S7Cover({ src, title, eyebrow }: { src?: string | null; title: s
     <div className="s7g-titlecard">
       {eyebrow ? <p className="s7g-titlecard-tag">{eyebrow}</p> : null}
       <h1>{title}</h1>
+      {lede ? <p className="s7g-titlecard-lede">{lede}</p> : null}
     </div>
   )
 }
@@ -133,6 +134,16 @@ export function S7Heading({ text, highlight, as: Tag = 'h2' }: { text: string; h
 /** The summary panel: yellow outline, yellow mono label. */
 export function S7Summary({ label, children }: { label: string; children: ReactNode }) {
   return <div className="s7g-tldr"><p className="s7g-lab">{label}</p>{children}</div>
+}
+
+/** A grid of white cards (links turn yellow on hover). */
+export function S7Cards({ children }: { children: ReactNode }) {
+  return <div className="s7g-cards">{children}</div>
+}
+
+/** A yellow content block with black text. */
+export function S7Yellow({ children, label }: { children: ReactNode; label?: string }) {
+  return <section className="s7g-yellow" aria-label={label}>{children}</section>
 }
 
 /** The white action card that closes a page. */

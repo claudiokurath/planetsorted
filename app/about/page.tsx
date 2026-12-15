@@ -1,9 +1,8 @@
 import { publicPageMetadata } from '@/lib/seo'
-import { ArrowIcon } from '@/components/ArrowIcon'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ABOUT_COPY } from '@/lib/content/aboutCopy'
-import styles from './about.module.css'
+import { S7Page, S7Cover, S7Text, S7Cards, S7Yellow, S7ActionCard } from '@/components/page/ContentPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "About SOR7ED and Planet Sorted",
@@ -14,30 +13,24 @@ export const metadata: Metadata = publicPageMetadata({
 export default function AboutPage() {
   const { story, differences, branches } = ABOUT_COPY
   return (
-    <div className={styles.page}>
-      <section className={styles.panel} aria-labelledby="about-story">
-        <p className={styles.eyebrow}>About · Planet SOR7ED</p>
-        <h1 id="about-story">{story.title}</h1>
-        {story.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-      </section>
-
-      <section className={`${styles.panel} ${styles.yellow}`} aria-labelledby="about-differences">
-        <p className={styles.eyebrow}>Our approach</p>
-        <h2 id="about-differences">{differences.title}</h2>
-        <div className={styles.differences}>
-          {differences.items.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.body}</p></article>)}
-        </div>
-      </section>
-      <section className={styles.panel} aria-labelledby="about-branches">
-        <p className={styles.eyebrow}>Everyday life, all of it</p>
-        <h2 id="about-branches">{branches.title}</h2>
-        <div className={styles.branches}>
-          {branches.items.map((item, index) => <Link href={`/category/${item.slug}`} key={item.slug}>
-            <span className={styles.index} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{item.title}</h3><p>{item.body}</p><ArrowIcon />
-          </Link>)}
-        </div>
-      </section>
-    </div>
+    <S7Page>
+      <S7Cover title={story.title} eyebrow="About · Planet SOR7ED" />
+      <S7Text>{story.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</S7Text>
+      <S7Yellow label={differences.title}>
+        <p className="s7g-tag">Our approach</p>
+        <h2>{differences.title}</h2>
+        {differences.items.map(item => <div key={item.title}><h3>{item.title}</h3><p>{item.body}</p></div>)}
+      </S7Yellow>
+      <S7Text><h2>{branches.title}</h2><p className="s7g-small">Everyday life, all of it</p></S7Text>
+      <S7Cards>
+        {branches.items.map((item, index) => (
+          <Link href={`/category/${item.slug}`} key={item.slug} className="s7g-card">
+            <span className="s7g-card-cta">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3><p>{item.body}</p>
+            <span className="s7g-card-cta">Open {item.title} →</span>
+          </Link>
+        ))}
+      </S7Cards>
+    </S7Page>
   )
 }
