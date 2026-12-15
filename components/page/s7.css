@@ -294,3 +294,85 @@
 .s7g-tool [data-s7-hero] + *, .s7g-tool [data-s7-hero] ~ form { margin-top: 24px; }
 .s7g-catalog > section > header, .s7g-catalog header { text-align: left !important; margin-inline: 0 !important; }
 .s7g-catalog header p { margin-inline: 0 !important; }
+
+/* ── Neat scale (owner, 15 Dec 2026: “very big instead of neat and organised”).
+   One step smaller everywhere, tighter spacing, one consistent rhythm. ── */
+.s7g { font-size: 16px; line-height: 1.6; }
+.s7g-bar { padding-top: 6px; }
+.s7g-bar-back { font-size: 13px; min-height: 40px; }
+
+/* title card */
+.s7g-titlecard, .s7g-tool .sorted-tool-app [data-s7-hero][data-s7-hero] { padding: 24px 22px 22px !important; border-radius: 12px !important; }
+.s7g-titlecard-tag, .s7g-tool [data-s7-hero] > :is(span, p):first-child { font-size: 10px !important; padding: 5px 8px !important; margin: 0 0 12px !important; }
+.s7g-titlecard h1, .s7g-tool [data-s7-hero] h1 { font-size: clamp(1.9rem, 4.6vw, 2.7rem) !important; line-height: 1 !important; }
+.s7g-titlecard-lede, .s7g-tool [data-s7-hero] > h1 + p { font-size: 16px !important; line-height: 1.5 !important; margin-top: 10px !important; }
+.s7g-cover img { border-radius: 12px; }
+
+/* article */
+.s7g-article { padding: 20px 24px 4px; }
+.s7g-article p { margin-bottom: 10px; }
+.s7g-article h2, .s7g-article h3, .s7g-h, .s7g #collection-heading { font-size: clamp(1.3rem, 2.3vw, 1.6rem) !important; margin: 26px 0 8px; }
+.s7g-article h3 { font-size: 1.15rem !important; margin-top: 18px; }
+.s7g-article > :first-child { margin-top: 0; }
+.s7g-tldr { border-radius: 12px; padding: 14px 18px 6px; margin: 4px 0 12px; }
+.s7g-tldr p:not(.s7g-lab):first-of-type { font-size: 16px; }
+.s7g-lab { font-size: 10px !important; }
+.s7g-article ul:not(.s7g-list) li, .s7g-list li { padding-left: 20px; margin-bottom: 6px; }
+.s7g-article ul:not(.s7g-list) li::before, .s7g-list li::before { width: 6px; height: 6px; top: .65em; }
+.s7g-pull p { font-size: clamp(1.5rem, 3vw, 2rem) !important; }
+.s7g-close { font-size: 18px !important; margin-top: 16px !important; }
+
+/* white action card */
+.s7g-proto { padding: 24px 20px 22px; border-radius: 12px; margin-top: 16px; }
+.s7g-proto h2 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); margin-bottom: 8px; }
+.s7g-proto-txt { font-size: 15px; margin-bottom: 14px; }
+.s7g-proto-note { font-size: 13px; margin-top: 14px; }
+
+/* buttons */
+.s7g a.s7g-btn, .s7g-btn, .s7g-tool .sorted-tool-app [data-tool-primary] { min-height: 46px; padding: 9px 20px; font-size: 18px !important; box-shadow: 4px 4px 0 #000; }
+.s7g-tool .sorted-tool-app [data-tool-primary] { box-shadow: 4px 4px 0 #fff; }
+.s7g-proto .sb { --sb-mark: 40px; }
+.s7g-proto .sb__btn { min-height: 56px; padding: 8px 18px 8px 10px; box-shadow: 4px 4px 0 #000; gap: 10px; }
+.s7g-proto .sb__text { font-size: 20px; }
+.s7g-proto .sb__badge { font-size: 12px; padding-left: 10px; }
+
+/* lists of cards */
+.s7g-catalog { margin-block: 20px; }
+
+/* tools: same rhythm inside */
+.s7g-tool .sorted-tool-app { font-size: 15px; }
+.s7g-tool .sorted-tool-app h2 { font-size: clamp(1.25rem, 2.4vw, 1.6rem) !important; line-height: 1.1 !important; }
+.s7g-tool .sorted-tool-app h3 { font-size: 1.1rem !important; }
+.s7g-tool .sorted-tool-app :is(.py-16, .py-20, .py-24, .md\:py-24) { padding-block: 20px !important; }
+.s7g-tool .sorted-tool-app :is(.mb-12, .mb-16, .mt-12, .mt-16) { margin-block: 20px !important; }
+.s7g-tool .sorted-tool-app :is(.p-8, .p-10, .sm\:p-10, .md\:p-10) { padding: 20px !important; }
+.s7g-tool .sorted-tool-app :is(.gap-12, .gap-16) { gap: 20px !important; }
+.s7g-tool .sorted-tool-app .text-5xl, .s7g-tool .sorted-tool-app .text-6xl { font-size: 2.2rem !important; }
+
+/* ── List pages: wide rail, three-across grid (owner example, 15 Dec 2026) ── */
+.s7g-wide :is(.s7g-bar, .s7g-catalog) { max-width: 1296px; padding-inline: 28px; margin-inline: auto; }
+.s7g-wide .s7g-titlecard { max-width: 1240px; margin-inline: auto; }
+@media (max-width: 1296px) { .s7g-wide .s7g-titlecard { margin-inline: 28px; } }
+@media (max-width: 680px) { .s7g-wide :is(.s7g-bar, .s7g-catalog) { padding-inline: 24px; } .s7g-wide .s7g-titlecard { margin-inline: 24px; } }
+.s7g-wide .s7g-titlecard-lede { max-width: 60ch; }
+.s7g-wide .s7p-grid { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 1000px) { .s7g-wide .s7p-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .s7g-wide .s7p-grid { grid-template-columns: 1fr; } }
+.s7g-wide .s7g-catalog { margin-block: 24px; }
+.s7g-wide .s7g-catalog .s7g-h { margin: 8px 0 14px; }
+
+/* filters + count, matching the example */
+.s7g .sorted-catalog-filters { justify-content: flex-start; gap: 8px; margin: 0 0 12px; }
+.s7g .sorted-catalog-filters button { min-height: 40px; padding: 8px 14px; border: 1px solid #fff; border-radius: 0; background: transparent; color: #fff; font: 400 14px var(--ui); }
+.s7g .sorted-catalog-filters button[aria-pressed="true"] { background: var(--y); border-color: var(--y); color: #000; }
+.s7g .sorted-catalog-filters button:hover { border-color: var(--y); }
+.s7g .sorted-catalog-count { text-align: left; padding: 0 0 16px; color: #fff; font: 400 11px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+
+/* cards in a three-across grid: keep type readable at ~400px wide */
+.s7g-wide .s7p-h { font-size: max(22px, 7.4cqw); }
+@media (max-width: 560px) {
+  .s7p-card { min-height: 0; aspect-ratio: 8 / 5.4; }
+  .s7g .sorted-catalog-filters { gap: 6px; }
+  .s7g .sorted-catalog-filters button { padding: 6px 11px; font-size: 13px; }
+  .s7p-art { bottom: 22%; width: 34cqw; height: 34cqw; }
+}

@@ -61,7 +61,7 @@ export default async function CategoryPage({ params }: Props) {
   const nextCategory = CATEGORY_LIST[(currentIndex + 1) % CATEGORY_LIST.length]
 
   return (
-    <S7Page backHref="/tools" backLabel="All tools">
+    <S7Page wide backHref="/tools" backLabel="All tools">
       <LiveContentRefresh />
       <PreviewCardMotion />
       <S7Cover title={category.label} eyebrow="Pillar" lede={category.tagline || undefined} />

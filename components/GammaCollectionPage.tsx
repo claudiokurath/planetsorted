@@ -10,7 +10,7 @@ export function GammaCollectionPage({ collection }: { collection: keyof typeof C
   const guidebook = collection === 'guidebook'
 
   return (
-    <S7Page>
+    <S7Page wide>
       <S7Cover title={copy.title} eyebrow={guidebook ? 'Workshop · Guides' : 'Workshop · Tools'} lede={copy.description} />
 
       <div className="s7g-catalog">

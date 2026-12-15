@@ -86,9 +86,10 @@ function Block({ block }: { block: GuideBlock }) {
 }
 
 /** The shared SOR7ED page frame: black ground, one centred column, Roboto Light body. */
-export function S7Page({ children, backHref, backLabel, minutes }: { children: ReactNode; backHref?: string; backLabel?: string; minutes?: number }) {
+/** wide: list pages put the bar, title card and card grid on the wide 1240px rail. */
+export function S7Page({ children, backHref, backLabel, minutes, wide }: { children: ReactNode; backHref?: string; backLabel?: string; minutes?: number; wide?: boolean }) {
   return (
-    <div className={`s7g ${guideBody.variable}`}>
+    <div className={`s7g${wide ? ' s7g-wide' : ''} ${guideBody.variable}`}>
       <ReadingProgress minutes={minutes} backHref={backHref ?? 'https://www.sor7ed.com/'} backLabel={backLabel ?? (backHref ? 'Back' : 'SOR7ED hub')} />
       {children}
     </div>
