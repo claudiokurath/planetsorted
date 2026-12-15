@@ -81,10 +81,10 @@ export default async function UpgradePage() {
     return (
       <S7Page>
         <S7Cover title="Sign in to review Plus" eyebrow="SOR7ED Plus" lede="Sign in with your email to continue. No password needed." />
+        <S7Text><p className="s7g-fine">{disclaimer}</p></S7Text>
         <S7ActionCard tag="SOR7ED Plus" heading="Sign in first" note={<Link href="/membership" className="s7g-btn-quiet">Back to membership</Link>}>
           <Link href="/signup?next=%2Fr%2Fupgrade" className="s7g-btn">Sign in or create a free account</Link>
         </S7ActionCard>
-        <S7Text><p className="s7g-fine">{disclaimer}</p></S7Text>
       </S7Page>
     )
   }
@@ -94,20 +94,20 @@ export default async function UpgradePage() {
     <S7Page>
       <S7Cover title="PLANET SOR7ED Plus" eyebrow="Membership" lede="£5.99 per month" />
       <S7Text>
-        <h2 className="s7g-h">Before you <span className="s7g-hl">subscribe</span></h2>
+        <h2>Before you <span className="s7g-hl">subscribe</span></h2>
         <p>Core tools, guidebook content and your saved library are available without a paid membership.</p>
         <p>Continue to checkout to review the subscription price and terms before confirming payment.</p>
         <p><Link href="/contact">Ask a membership question</Link></p>
       </S7Text>
-      <S7ActionCard tag="Plus" heading="£5.99 per month" note={<>For membership or billing questions, contact <a href="mailto:hello@planetsorted.com" className="s7g-btn-quiet">hello@planetsorted.com</a>.</>}>
+      <S7Text>
+        <p>For membership or billing questions, contact <a href="mailto:hello@planetsorted.com">hello@planetsorted.com</a>.</p>
+        <p className="s7g-fine">{disclaimer}</p>
+      </S7Text>
+      <S7ActionCard tag="Plus" heading="£5.99 per month" note={<Link href="/membership" className="s7g-btn-quiet">Back to membership</Link>}>
         <form action={handleSubscribe}>
           <button type="submit" className="s7g-btn">Continue to secure checkout</button>
         </form>
       </S7ActionCard>
-      <S7Text>
-        <p><Link href="/membership">Back to membership</Link></p>
-        <p className="s7g-fine">{disclaimer}</p>
-      </S7Text>
     </S7Page>
   )
 }

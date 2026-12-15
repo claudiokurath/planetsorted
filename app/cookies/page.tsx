@@ -13,7 +13,7 @@ export default function CookiesPage() {
     <S7Page>
       <S7Cover title="Cookie Policy" eyebrow="Legal" />
       <S7Text>
-      <p className="s7g-small">Last updated: August 2026</p>
+      <p><em>Last updated: August 2026</em></p>
 
       <p>
         We believe in keeping things simple, fast, and secure. That applies to how we use cookies, too.

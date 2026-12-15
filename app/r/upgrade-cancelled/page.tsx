@@ -12,10 +12,10 @@ export default function UpgradeCancelledPage() {
   return (
     <S7Page>
       <S7Cover title="No problem." eyebrow="Membership" lede="You're still on the free tier. You can upgrade any time from your dashboard — no pressure." />
+      <S7Text><p className="s7g-fine">{disclaimer}</p></S7Text>
       <S7ActionCard tag="Your account" heading="Nothing has changed">
         <Link href="/dashboard" className="s7g-btn">Return to My Dashboard</Link>
       </S7ActionCard>
-      <S7Text><p className="s7g-fine">{disclaimer}</p></S7Text>
     </S7Page>
   )
 }

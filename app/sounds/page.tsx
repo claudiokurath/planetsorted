@@ -1,7 +1,7 @@
 import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { S7Page, S7Cover, S7Text, S7Yellow, S7ActionCard } from '@/components/page/ContentPage'
+import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
 
 const KLOUDAI_URL = 'https://kloudai-music.rare-pearl-4148.chatgpt.site'
 
@@ -16,16 +16,15 @@ export default function SoundsPage() {
   return (
     <S7Page>
       <S7Cover title="Sounds" eyebrow="PLANET SOR7ED PRESENTS" lede="New artists. Big feeling. No background noise." />
-      <S7Text><p className="s7g-small">01 / Artist signal · Live now</p></S7Text>
-      <S7Yellow label="KLOUDAI">
-        <p className="s7g-yellow-tag">Artist 001 · Independent AI music artist</p>
-        <h2>KLOUDAI.</h2>
+      <S7Text>
+        <h2>Artist 001: <span className="s7g-hl">KLOUDAI.</span></h2>
+        <p><em>Independent AI music artist · Live now</em></p>
         <p>Human feeling. Machine imagination. Anthems for people who refuse to fade into the background.</p>
-        <p><a href={KLOUDAI_URL} className="s7g-btn">Enter KLOUDAI <span aria-hidden="true">↗</span></a></p>
-        <p>Featuring “You Won’t Silence Me”</p>
-      </S7Yellow>
-      <S7ActionCard tag="More signals soon" heading="ONE NEW VOICE IS ONLY THE START.">
-        <Link href="/contact" className="s7g-btn">Get in touch →</Link>
+        <p>Featuring “You Won’t Silence Me”.</p>
+        <p className="s7g-close">One new voice is only the start. More signals soon.</p>
+      </S7Text>
+      <S7ActionCard tag="Live now" heading="Listen to KLOUDAI" note={<Link href="/contact" className="s7g-btn-quiet">Get in touch →</Link>}>
+        <a href={KLOUDAI_URL} className="s7g-btn">Enter KLOUDAI <span aria-hidden="true">↗</span></a>
       </S7ActionCard>
     </S7Page>
   )

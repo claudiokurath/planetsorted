@@ -63,15 +63,16 @@ export async function CollectionCatalog({ type, heading, description }: Collecti
   return (
     <section id="collection-content" aria-labelledby="collection-heading" className="w-full scroll-mt-28">
       <LiveContentRefresh />
-      <header className="mb-8 text-center">
-        <h2 id="collection-heading" className="font-bebas text-4xl uppercase text-white sm:text-5xl">
-          {heading ?? (type === 'Tool' ? 'The free tools' : 'Library of guidebooks')}
+      <header>
+        <h2 id="collection-heading" className="s7g-h">
+          {heading ?? (type === 'Tool' ? <>The free <span className="s7g-hl">tools</span></> : <>Library of <span className="s7g-hl">guides</span></>)}
         </h2>
-        {description ? <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white sm:text-lg">{description}</p> : null}
+        {description ? <p>{description}</p> : null}
       </header>
 
       {result.status === 'error' ? (
-        <div className="s7g-alert">
+        <div className="s7g-tldr">
+          <p className="s7g-lab">Something went wrong</p>
           <p role="alert">We couldn’t load the {label} right now. Please try again.</p>
           {/* A normal navigation reloads the server query rather than reusing
               an in-memory Next.js route result from the failed request. */}
@@ -80,7 +81,7 @@ export async function CollectionCatalog({ type, heading, description }: Collecti
           </a>
         </div>
       ) : result.items.length === 0 ? (
-        <div className="s7g-alert"><p>No {label} have been published yet. Please check back soon.</p></div>
+        <div className="s7g-tldr"><p className="s7g-lab">Coming soon</p><p>No {label} have been published yet. Please check back soon.</p></div>
       ) : (
         <CatalogBrowser items={result.items} type={type} />
       )}

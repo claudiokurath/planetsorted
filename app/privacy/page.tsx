@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <S7Page>
       <S7Cover title="Privacy Policy" eyebrow="Legal" />
       <S7Text>
-      <p className="s7g-small">Last updated: August 2026</p>
+      <p><em>Last updated: August 2026</em></p>
 
       <p>
         We believe privacy policies should be written in plain English, not legalese. Here is exactly how we handle your data, what we collect, and why.

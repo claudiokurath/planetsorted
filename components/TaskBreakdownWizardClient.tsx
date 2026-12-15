@@ -107,7 +107,7 @@ export function TaskBreakdownWizardClient() {
   return (
     <StandaloneToolShell title="Task Breakdown Wizard" category="Mind">
     <div className="mx-auto max-w-2xl">
-      <header data-s7-hero className="sorted-tool-task-heading"><h1>Task Breakdown Wizard</h1><p>Turn big ideas into clear, actionable plans.</p></header>
+      <header data-s7-hero className="sorted-tool-task-heading"><p>Mind · Tool</p><h1>Task Breakdown Wizard</h1><p>Turn big ideas into clear, actionable plans.</p></header>
       {/* ── FORM ─────────────────────────────────────────────────────────── */}
       {(phase === 'form' || phase === 'error') && (
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -170,7 +170,7 @@ export function TaskBreakdownWizardClient() {
           </p>
 
           {/* Privacy note */}
-          <p className="text-xs leading-relaxed text-black">
+          <p className="text-xs leading-relaxed text-white">
             Your answers are used to generate your result. We keep them only as long as needed
             to deliver it and improve the tool.{' '}
             <Link href="/privacy" className="underline underline-offset-2 hover:text-white">

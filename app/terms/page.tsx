@@ -1,6 +1,6 @@
 import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
-import { S7Page, S7Cover, S7Text } from '@/components/page/ContentPage'
+import { S7Page, S7Cover, S7Text, S7Summary } from '@/components/page/ContentPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "Terms of service",
@@ -13,7 +13,7 @@ export default function TermsPage() {
     <S7Page>
       <S7Cover title="Terms of Service" eyebrow="Legal" />
       <S7Text>
-      <p className="s7g-small">Last updated: August 2026</p>
+      <p><em>Last updated: August 2026</em></p>
 
       <p>
         Welcome to SOR7ED. These terms define how you may use our educational tools, templates, and protocols at planetsorted.com.
@@ -28,14 +28,14 @@ export default function TermsPage() {
       <p>
         <strong>SOR7ED is not a crisis service.</strong> We cannot provide clinical assessment or human support if you are in distress.
       </p>
-      <div className="s7g-alert">
+      <S7Summary label="Need help now?">
         <p>If you are in immediate danger or need to talk to someone right now:</p>
         <ul>
           <li>In the UK: Call <strong>999</strong> for emergency services.</li>
           <li>For immediate mental health support: Text <strong>SHOUT to 85258</strong> (free, 24/7).</li>
           <li>To talk to someone at Samaritans: Call <strong>116 123</strong> (free, 24/7).</li>
         </ul>
-      </div>
+      </S7Summary>
 
       <h2>Acceptable Use</h2>
       <p>

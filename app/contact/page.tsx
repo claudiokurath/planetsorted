@@ -1,7 +1,7 @@
 import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { S7Page, S7Cover, S7Text, S7Cards, S7Yellow, S7ActionCard } from '@/components/page/ContentPage'
+import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "Contact SOR7ED",
@@ -13,14 +13,14 @@ export default function ContactPage() {
   return (
     <S7Page>
       <S7Cover title="Contact us" eyebrow="SOR7ED" lede="Questions, feedback or help with your account." />
-      <S7Text><p>Have a question or something to share? Use the contact details below.</p></S7Text>
-      <S7ActionCard tag="Get in touch" heading="Email or WhatsApp" text="Tools run on the website. Use the SOR7ED button on an item to receive it on your own WhatsApp.">
-        <a href="mailto:hello@planetsorted.com" className="s7g-btn">hello@planetsorted.com</a>
-        <p className="s7g-proto-note">WhatsApp: <a href="https://wa.me/447591922247" target="_blank" rel="noopener noreferrer" className="s7g-btn-quiet">+44 7591 922247<span className="sr-only"> (opens in a new tab)</span></a></p>
-      </S7ActionCard>
       <S7Text>
+        <p>Have a question or something to share? Use the contact details below.</p>
         <p>For quick answers, visit our <Link href="/faq">FAQ</Link>. You can connect your WhatsApp number in <Link href="/dashboard?tab=settings">account settings</Link>.</p>
       </S7Text>
+      <S7ActionCard tag="Get in touch" heading="Email or WhatsApp" text="Tools run on the website. Use the SOR7ED button on an item to receive it on your own WhatsApp."
+        note={<>WhatsApp: <a href="https://wa.me/447591922247" target="_blank" rel="noopener noreferrer" className="s7g-btn-quiet">+44 7591 922247<span className="sr-only"> (opens in a new tab)</span></a></>}>
+        <a href="mailto:hello@planetsorted.com" className="s7g-btn">hello@planetsorted.com</a>
+      </S7ActionCard>
     </S7Page>
   )
 }

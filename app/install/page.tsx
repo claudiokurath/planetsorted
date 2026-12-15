@@ -10,11 +10,11 @@ export default function InstallPage() {
     <S7Page>
       <S7Cover title="One tap. One clear next step." eyebrow="SOR7ED on your phone" lede="Keep the tools and guidebooks on your home screen, with your SOR7ED scribble icon. Free to add. No app-store download needed." />
       <S7Text>
-        <div className="s7g-install"><AppInstall /></div>
+        <AppInstall />
         <p>This is the live website in a home-screen app. You need an internet connection. WhatsApp opens separately. Sign in inside this version if needed; a sign-in link opened in another browser may only sign in that browser.</p>
       </S7Text>
       <S7ActionCard tag="Start here" heading="Not sure where to begin?">
-        <Link className="s7g-btn" href="/brain-type">Find your starting point →</Link>
+        <Link className="s7g-btn" href="/brain-type">Find your starting point</Link>
       </S7ActionCard>
     </S7Page>
   )

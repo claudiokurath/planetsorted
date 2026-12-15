@@ -1,7 +1,7 @@
 import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { S7Page, S7Cover, S7Text, S7Cards, S7ActionCard } from '@/components/page/ContentPage'
+import { S7Page, S7Cover, S7Text, S7Summary, S7ActionCard } from '@/components/page/ContentPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "Membership and free access",
@@ -12,7 +12,7 @@ export const metadata: Metadata = publicPageMetadata({
 const QUESTIONS = [
   {
     question: 'What can I use without a membership?',
-    answer: 'Explore the toolbox, read guidebook protocols and try the core tools in your browser. A free account lets you keep saved items together.',
+    answer: 'Explore the tools, read guidebook protocols and try the core tools in your browser. A free account lets you keep saved items together.',
   },
   {
     question: 'Do I need WhatsApp?',
@@ -32,24 +32,20 @@ export default function MembershipPage() {
   return (
     <S7Page>
       <S7Cover title="Start with what helps" eyebrow="SOR7ED" lede="Core help is available without a paid membership." />
-      <S7Cards>
-        <div className="s7g-card">
-          <h2>Start free</h2>
-          <p>Read protocols, try tools and find one useful next step. Sign in when you want to save an item or connect WhatsApp.</p>
-          <p><Link id="membership-explore-free" href="/tools" className="s7g-btn">Explore the toolbox</Link></p>
-        </div>
-        <div className="s7g-card">
-          <h2>Plus membership</h2>
-          <p className="s7g-card-big">£5.99 per month</p>
-          <p>Membership is optional. Review the subscription details and the price shown in checkout before you decide.</p>
-          <p><Link href="/r/upgrade" className="s7g-btn-quiet">Review Plus</Link></p>
-        </div>
-      </S7Cards>
       <S7Text>
+        <h2>Start free</h2>
+        <p>Read protocols, try tools and find one useful next step. Sign in when you want to save an item or connect WhatsApp.</p>
+        <S7Summary label="Plus membership">
+          <p>£5.99 per month</p>
+          <p>Membership is optional. Review the subscription details and the price shown in checkout before you decide. <Link href="/r/upgrade">Review Plus</Link></p>
+        </S7Summary>
         <h2 id="membership-questions">Questions</h2>
         {QUESTIONS.map(item => <div key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
         <p><Link href="/contact">Contact SOR7ED</Link> · <Link href="/privacy">Privacy policy</Link></p>
       </S7Text>
+      <S7ActionCard tag="Start free" heading="Find one useful next step">
+        <Link id="membership-explore-free" href="/tools" className="s7g-btn">Explore the tools</Link>
+      </S7ActionCard>
     </S7Page>
   )
 }

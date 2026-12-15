@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { S7Page, S7Cover, S7Text, S7Cards, S7ActionCard } from '@/components/page/ContentPage'
+import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
 
 export const metadata: Metadata = {
   title: 'Start Here — Planet Sorted',
@@ -40,17 +40,18 @@ export default function StartHerePage() {
   return (
     <S7Page>
       <S7Cover title="What would help right now?" eyebrow="Start here" lede="Choose the closest match. You can change direction whenever you need to." />
-      <S7Cards>
+      <S7Text>
         {CARDS.map(card => (
-          <Link key={card.id} id={card.id} href={card.href} className="s7g-card">
-            <span className="s7g-card-big" aria-hidden="true">{card.emoji}</span>
+          <section key={card.id} id={card.id}>
             <h2>{card.heading}</h2>
             <p>{card.body}</p>
-            <span className="s7g-card-cta">{card.cta} →</span>
-          </Link>
+            <p><Link href={card.href}>{card.cta} →</Link></p>
+          </section>
         ))}
-      </S7Cards>
-      <p className="s7g-back"><Link id="start-browse-all" href="/tools">Nothing quite fits? Browse all topics</Link></p>
+      </S7Text>
+      <S7ActionCard tag="Nothing quite fits?" heading="Browse all topics">
+        <Link id="start-browse-all" href="/tools" className="s7g-btn">See all tools</Link>
+      </S7ActionCard>
     </S7Page>
   )
 }

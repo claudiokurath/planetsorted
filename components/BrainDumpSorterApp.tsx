@@ -156,7 +156,7 @@ export function BrainDumpSorterApp({ legacyHistory = false }: { legacyHistory?: 
             <div data-s7-hero>
               <span className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium uppercase tracking-wider"
                 style={{ borderColor: 'rgba(255,186,46,0.3)', background: 'rgba(255,186,46,0.05)', color: '#FFBA2E' }}>
-                ✨ Thought Sorter
+                Mind · Tool
               </span>
               <h1 className="mt-6 text-5xl sm:text-6xl lg:text-6xl font-normal leading-[1.1] tracking-normal" style={{ fontFamily: 'var(--font-anton), Oswald, sans-serif' }}>
                 Dump your thoughts.{' '}

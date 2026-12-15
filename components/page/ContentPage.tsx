@@ -89,7 +89,7 @@ function Block({ block }: { block: GuideBlock }) {
 export function S7Page({ children, backHref, backLabel, minutes }: { children: ReactNode; backHref?: string; backLabel?: string; minutes?: number }) {
   return (
     <div className={`s7g ${guideBody.variable}`}>
-      {backHref ? <ReadingProgress minutes={minutes} backHref={backHref} backLabel={backLabel ?? 'Back'} /> : null}
+      <ReadingProgress minutes={minutes} backHref={backHref ?? 'https://www.sor7ed.com/'} backLabel={backLabel ?? (backHref ? 'Back' : 'SOR7ED hub')} />
       {children}
     </div>
   )

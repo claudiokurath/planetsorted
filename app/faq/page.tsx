@@ -1,7 +1,7 @@
 import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { S7Page, S7Cover, S7Text, S7Cards, S7Yellow, S7ActionCard } from '@/components/page/ContentPage'
+import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "Frequently asked questions",
