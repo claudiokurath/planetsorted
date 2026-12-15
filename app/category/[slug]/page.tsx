@@ -72,18 +72,18 @@ export default async function CategoryPage({ params }: Props) {
           {category.label}
         </h1>
         {category.tagline ? (
-          <p className="max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg">{category.tagline}</p>
+          <p className="max-w-xl text-base leading-relaxed text-white sm:text-lg">{category.tagline}</p>
         ) : null}
-        <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+        <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-white">
           <Link href="/tools" className="transition-colors hover:text-white">All tools</Link>
-          <span className="text-neutral-700">·</span>
+          <span className="text-black">·</span>
           <Link href="/guidebooks" className="transition-colors hover:text-white">Guidebooks</Link>
         </div>
       </header>
 
       <div className="mx-auto max-w-6xl px-5 pb-24">
         {tools.length === 0 && articles.length === 0 ? (
-          <p className="py-12 text-center text-neutral-500">Nothing published in {category.label} yet.</p>
+          <p className="py-12 text-center text-white">Nothing published in {category.label} yet.</p>
         ) : (
           <div className="flex flex-col gap-10">
             {tools.length > 0 && (
@@ -126,8 +126,8 @@ export default async function CategoryPage({ params }: Props) {
       </div>
 
       {/* Next pillar */}
-      <footer className="border-t border-white/12 px-5 py-16 text-center">
-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.24em] text-neutral-500">Next pillar</p>
+      <footer className="border-t border-white px-5 py-16 text-center">
+        <p className="mb-4 text-xs font-medium uppercase tracking-[0.24em] text-white">Next pillar</p>
         <Link
           href={`/category/${nextCategory.slug}`}
           className="font-bebas text-3xl uppercase tracking-normal text-white transition-colors hover:text-[#FFBA2E] sm:text-4xl"

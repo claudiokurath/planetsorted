@@ -357,7 +357,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
           width: 18px; height: 18px; border-radius: 50%;
           background: #FFBA2E; border: none; cursor: pointer;
         }
-        .glass { background: #000000; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); }
+        .glass { background: #000000; border: 1px solid #FFFFFF; backdrop-filter: blur(12px); }
         @keyframes dps-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
         .dps-fade { animation: dps-fade .35s ease both; }
       `}</style>
@@ -382,21 +382,21 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                   decision paralysis
                 </span>
               </h1>
-              <p className="mt-5 text-lg text-slate-400 max-w-lg">
+              <p className="mt-5 text-lg text-white max-w-lg">
                 Clarify your options, boost confidence, and execute — with a framework built on real decision science, not gut-flipping alone.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <a href="#assessment" className="rounded-full px-6 py-3 font-medium text-slate-900 shadow-lg transition hover:opacity-90" style={{ background: '#FFBA2E' }}>
+                <a href="#assessment" className="rounded-full px-6 py-3 font-medium text-black shadow-lg transition hover:opacity-90" style={{ background: '#FFBA2E' }}>
                   🎯 Readiness Check
                 </a>
-                <a href="#quick" className="rounded-full border border-white/20 px-6 py-3 font-medium text-white hover:bg-[#0A0A0A]/5 transition">
+                <a href="#quick" className="rounded-full border border-white px-6 py-3 font-medium text-white hover:bg-[#000000]/5 transition">
                   ⚡ Quick Decide
                 </a>
               </div>
             </div>
 
             <div className="glass rounded-none p-8 text-center">
-              <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-4">Decision Readiness Score</p>
+              <p className="text-xs uppercase tracking-widest text-white font-medium mb-4">Decision Readiness Score</p>
               {assessmentResult ? (
                 <div className="dps-fade space-y-4">
                   <p className="text-6xl font-normal" style={{ color: assessmentResult.verdict.color }}>
@@ -407,7 +407,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                   </p>
                 </div>
               ) : (
-                <div className="py-12 text-slate-500 text-sm">
+                <div className="py-12 text-white text-sm">
                   Complete the readiness check below to view your score &amp; action plan.
                 </div>
               )}
@@ -415,34 +415,34 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
           </section>
 
           {/* Step 1: Readiness Assessment */}
-          <section id="assessment" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+          <section id="assessment" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
             <div className="text-center mb-10">
               <p className="text-xs font-medium uppercase tracking-widest mb-2" style={{ color: '#FFBA2E' }}>Step 1</p>
               <h2 className="text-3xl font-normal sm:text-4xl">Decision Readiness Assessment</h2>
-              <p className="mt-2 text-slate-400">Answer 4 quick signals to calculate your Decision Confidence Score.</p>
+              <p className="mt-2 text-white">Answer 4 quick signals to calculate your Decision Confidence Score.</p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">
               <form onSubmit={handleCalculate} className="glass rounded-none p-6 md:p-8 space-y-6">
                 <div>
-                  <label htmlFor="dps-topic" className="block text-sm font-medium text-slate-300 mb-2">What decision are you facing?</label>
+                  <label htmlFor="dps-topic" className="block text-sm font-medium text-white mb-2">What decision are you facing?</label>
                   <input
                     id="dps-topic"
                     type="text"
                     placeholder="e.g. Should I take the new job offer?"
                     value={assessment.title}
                     onChange={(e) => setAssessment({ ...assessment, title: e.target.value })}
-                    className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-[#FFBA2E] transition"
+                    className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white placeholder-white outline-none focus:border-[#FFBA2E] transition"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="dps-category" className="block text-sm font-medium text-slate-300 mb-2">Category</label>
+                  <label htmlFor="dps-category" className="block text-sm font-medium text-white mb-2">Category</label>
                   <select
                     id="dps-category"
                     value={assessment.category}
                     onChange={(e) => setAssessment({ ...assessment, category: e.target.value })}
-                    className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E] transition"
+                    className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E] transition"
                   >
                     {CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>{cat}</option>
@@ -453,7 +453,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                 {/* Risk tolerance */}
                 <div>
                   <div className="flex justify-between text-sm font-medium mb-2">
-                    <label htmlFor="dps-risk" className="text-slate-300">🔥 Risk Tolerance</label>
+                    <label htmlFor="dps-risk" className="text-white">🔥 Risk Tolerance</label>
                     <span className="text-[#FFBA2E]">{assessment.risk_tolerance}/10</span>
                   </div>
                   <input
@@ -461,14 +461,14 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                     type="range" min={1} max={10} value={assessment.risk_tolerance}
                     onChange={(e) => setAssessment({ ...assessment, risk_tolerance: Number(e.target.value) })}
                     className="dps-slider w-full h-1.5 rounded-full appearance-none cursor-pointer"
-                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.risk_tolerance - 1) / 9) * 100}%, rgba(255,255,255,0.1) ${((assessment.risk_tolerance - 1) / 9) * 100}%)` }}
+                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.risk_tolerance - 1) / 9) * 100}%, #FFFFFF ${((assessment.risk_tolerance - 1) / 9) * 100}%)` }}
                   />
                 </div>
 
                 {/* Impact magnitude */}
                 <div>
                   <div className="flex justify-between text-sm font-medium mb-2">
-                    <label htmlFor="dps-impact" className="text-slate-300">💥 Potential Impact</label>
+                    <label htmlFor="dps-impact" className="text-white">💥 Potential Impact</label>
                     <span className="text-[#FFBA2E]">{assessment.impact_magnitude}/10</span>
                   </div>
                   <input
@@ -476,14 +476,14 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                     type="range" min={1} max={10} value={assessment.impact_magnitude}
                     onChange={(e) => setAssessment({ ...assessment, impact_magnitude: Number(e.target.value) })}
                     className="dps-slider w-full h-1.5 rounded-full appearance-none cursor-pointer"
-                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.impact_magnitude - 1) / 9) * 100}%, rgba(255,255,255,0.1) ${((assessment.impact_magnitude - 1) / 9) * 100}%)` }}
+                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.impact_magnitude - 1) / 9) * 100}%, #FFFFFF ${((assessment.impact_magnitude - 1) / 9) * 100}%)` }}
                   />
                 </div>
 
                 {/* Information sufficiency */}
                 <div>
                   <div className="flex justify-between text-sm font-medium mb-2">
-                    <label htmlFor="dps-information" className="text-slate-300">📊 Information Sufficiency</label>
+                    <label htmlFor="dps-information" className="text-white">📊 Information Sufficiency</label>
                     <span className="text-[#FFBA2E]">{assessment.information_sufficiency}/10</span>
                   </div>
                   <input
@@ -491,22 +491,22 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                     type="range" min={1} max={10} value={assessment.information_sufficiency}
                     onChange={(e) => setAssessment({ ...assessment, information_sufficiency: Number(e.target.value) })}
                     className="dps-slider w-full h-1.5 rounded-full appearance-none cursor-pointer"
-                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.information_sufficiency - 1) / 9) * 100}%, rgba(255,255,255,0.1) ${((assessment.information_sufficiency - 1) / 9) * 100}%)` }}
+                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.information_sufficiency - 1) / 9) * 100}%, #FFFFFF ${((assessment.information_sufficiency - 1) / 9) * 100}%)` }}
                   />
                 </div>
 
                 {/* Reversibility */}
-                <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black p-4">
+                <div className="flex items-center justify-between rounded-xl border border-white bg-black p-4">
                   <div>
                     <p className="text-sm font-medium text-white">Is this decision reversible?</p>
-                    <p className="text-xs text-slate-400">Can you undo it later without major cost?</p>
+                    <p className="text-xs text-white">Can you undo it later without major cost?</p>
                   </div>
                   <button
                     type="button"
                     aria-label="Is this decision reversible?"
                     aria-pressed={assessment.reversibility}
                     onClick={() => setAssessment({ ...assessment, reversibility: !assessment.reversibility })}
-                    className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${assessment.reversibility ? 'bg-[#FFBA2E]/20 text-[#FFBA2E] border border-[#FFBA2E]/40' : 'bg-[#FFBA2E]/20 text-[#FFBA2E] border border-[#FFBA2E]/40'}`}
+                    className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${assessment.reversibility ? 'bg-[#FFBA2E]/20 text-[#FFBA2E] border border-[#FFBA2E]' : 'bg-[#FFBA2E]/20 text-[#FFBA2E] border border-[#FFBA2E]'}`}
                   >
                     {assessment.reversibility ? '🔄 Two-Way Door' : '🔒 One-Way Door'}
                   </button>
@@ -514,7 +514,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
 
                 <button
                   type="submit" data-tool-primary
-                  className="w-full rounded-full py-4 font-medium text-slate-900 shadow-lg transition hover:opacity-90 active:scale-95"
+                  className="w-full rounded-full py-4 font-medium text-black shadow-lg transition hover:opacity-90 active:scale-95"
                   style={{ background: '#FFBA2E' }}
                 >
                   ✨ Calculate Confidence
@@ -526,17 +526,17 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                 {assessmentResult ? (
                   <div className="space-y-6 dps-fade">
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-1">Score Result</p>
+                      <p className="text-xs uppercase tracking-widest text-white font-medium mb-1">Score Result</p>
                       <h3 className="text-3xl font-normal" style={{ color: assessmentResult.verdict.color }}>
                         {assessmentResult.verdict.tier}
                       </h3>
-                      <p className="mt-2 text-sm text-slate-300">{assessmentResult.verdict.desc}</p>
+                      <p className="mt-2 text-sm text-white">{assessmentResult.verdict.desc}</p>
                     </div>
 
                     <div className="space-y-3">
-                      <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Action Plan</p>
+                      <p className="text-xs font-medium uppercase tracking-wider text-white">Action Plan</p>
                       {assessmentResult.advice.map((adv, idx) => (
-                        <div key={idx} className="flex items-start gap-3 rounded-xl border border-white/10 bg-black p-3 text-sm text-slate-200">
+                        <div key={idx} className="flex items-start gap-3 rounded-xl border border-white bg-black p-3 text-sm text-white">
                           <span className="text-base">{adv.icon}</span>
                           <span>{adv.text}</span>
                         </div>
@@ -547,7 +547,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                       <button
                         onClick={handleSaveToJournal}
                         disabled={saving}
-                        className="w-full rounded-full border border-[#FFBA2E]/40 bg-[#FFBA2E]/10 py-3 text-sm font-medium text-[#FFBA2E] hover:bg-[#FFBA2E]/20 transition disabled:opacity-50"
+                        className="w-full rounded-full border border-[#FFBA2E] bg-[#FFBA2E]/10 py-3 text-sm font-medium text-[#FFBA2E] hover:bg-[#FFBA2E]/20 transition disabled:opacity-50"
                       >
                         {saving ? 'Saving…' : savedSuccess ? '✓ Saved to Journal' : '💾 Save to Journal'}
                       </button>
@@ -555,7 +555,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                     {saveError && <p role="alert" className="text-sm text-[#FFBA2E]">{saveError}</p>}
                   </div>
                 ) : (
-                  <div className="my-auto text-center text-slate-500 py-12">
+                  <div className="my-auto text-center text-white py-12">
                     Fill out the signals on the left to calculate your score.
                   </div>
                 )}
@@ -564,27 +564,27 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
           </section>
 
           {/* Step 2: Compare Matrix */}
-          <section id="compare" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+          <section id="compare" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
             <div className="text-center mb-10">
               <p className="text-xs font-medium uppercase tracking-widest mb-2" style={{ color: '#FFBA2E' }}>Step 2</p>
               <h2 className="text-3xl font-normal sm:text-4xl">Option Comparison Matrix</h2>
-              <p className="mt-2 text-slate-400">Stuck between choices? Weigh your criteria and let the math rank your options.</p>
+              <p className="mt-2 text-white">Stuck between choices? Weigh your criteria and let the math rank your options.</p>
             </div>
 
             <div className="glass rounded-none p-6 md:p-8 space-y-8">
               {/* Options & Criteria management */}
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-3">Options</label>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-white mb-3">Options</label>
                   <div className="flex flex-wrap gap-2 mb-3">
                     {options.map((opt) => (
-                      <span key={opt.id} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black px-3.5 py-1 text-xs font-medium text-white">
+                      <span key={opt.id} className="inline-flex items-center gap-2 rounded-full border border-white bg-black px-3.5 py-1 text-xs font-medium text-white">
                         {opt.name}
                         {options.length > 2 && (
                           <button
                             aria-label={`Remove ${opt.name}`}
                             onClick={() => setOptions(options.filter((o) => o.id !== opt.id))}
-                            className="text-slate-500 hover:text-[#FFBA2E]"
+                            className="text-white hover:text-[#FFBA2E]"
                           >
                             ×
                           </button>
@@ -599,7 +599,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                       placeholder="Add an option…"
                       value={newOptName}
                       onChange={(e) => setNewOptName(e.target.value)}
-                      className="flex-1 rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-[#FFBA2E]"
+                      className="flex-1 rounded-xl border border-white bg-black px-3 py-2 text-xs text-white placeholder-white outline-none focus:border-[#FFBA2E]"
                     />
                     <button
                       onClick={() => {
@@ -607,7 +607,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                         setOptions([...options, { id: 'opt_' + Date.now(), name: newOptName.trim() }])
                         setNewOptName('')
                       }}
-                      className="rounded-xl px-4 py-2 text-xs font-medium text-slate-900 bg-[#FFBA2E] hover:bg-[#FFBA2E]"
+                      className="rounded-xl px-4 py-2 text-xs font-medium text-black bg-[#FFBA2E] hover:bg-[#FFBA2E]"
                     >
                       Add
                     </button>
@@ -615,10 +615,10 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-3">Criteria &amp; Weights (1-5)</label>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-white mb-3">Criteria &amp; Weights (1-5)</label>
                   <div className="space-y-2 mb-3">
                     {criteria.map((crit) => (
-                      <div key={crit.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-black px-3 py-1.5 text-xs text-white">
+                      <div key={crit.id} className="flex items-center justify-between rounded-xl border border-white bg-black px-3 py-1.5 text-xs text-white">
                         <span>{crit.name}</span>
                         <div className="flex items-center gap-3">
                           <input
@@ -628,10 +628,10 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                               const val = Math.max(1, Math.min(5, parseInt(e.target.value) || 1))
                               setCriteria(criteria.map((c) => (c.id === crit.id ? { ...c, weight: val } : c)))
                             }}
-                            className="w-12 rounded border border-white/10 bg-black px-2 py-1 text-center text-xs text-[#FFBA2E]"
+                            className="w-12 rounded border border-white bg-black px-2 py-1 text-center text-xs text-[#FFBA2E]"
                           />
                           {criteria.length > 1 && (
-                            <button aria-label={`Remove ${crit.name}`} onClick={() => setCriteria(criteria.filter((c) => c.id !== crit.id))} className="text-slate-500 hover:text-[#FFBA2E]">
+                            <button aria-label={`Remove ${crit.name}`} onClick={() => setCriteria(criteria.filter((c) => c.id !== crit.id))} className="text-white hover:text-[#FFBA2E]">
                               ×
                             </button>
                           )}
@@ -646,7 +646,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                       placeholder="Add a criterion…"
                       value={newCritName}
                       onChange={(e) => setNewCritName(e.target.value)}
-                      className="flex-1 rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-[#FFBA2E]"
+                      className="flex-1 rounded-xl border border-white bg-black px-3 py-2 text-xs text-white placeholder-white outline-none focus:border-[#FFBA2E]"
                     />
                     <button
                       onClick={() => {
@@ -654,7 +654,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                         setCriteria([...criteria, { id: 'crit_' + Date.now(), name: newCritName.trim(), weight: 3 }])
                         setNewCritName('')
                       }}
-                      className="rounded-xl px-4 py-2 text-xs font-medium text-slate-900 bg-[#FFBA2E] hover:bg-[#FFBA2E]"
+                      className="rounded-xl px-4 py-2 text-xs font-medium text-black bg-[#FFBA2E] hover:bg-[#FFBA2E]"
                     >
                       Add
                     </button>
@@ -663,12 +663,12 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
               </div>
 
               {/* Option Ratings per Criterion */}
-              <div className="pt-6 border-t border-white/10 overflow-x-auto">
-                <label className="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-3">Option Ratings per Criterion (1-5)</label>
-                <p className="mb-3 text-sm text-slate-300">Example options and ratings — replace them with your own before comparing.</p>
+              <div className="pt-6 border-t border-white overflow-x-auto">
+                <label className="block text-xs font-medium uppercase tracking-wider text-white mb-3">Option Ratings per Criterion (1-5)</label>
+                <p className="mb-3 text-sm text-white">Example options and ratings — replace them with your own before comparing.</p>
                   <table className="w-full text-xs text-left">
                   <thead>
-                    <tr className="border-b border-white/10 text-slate-400">
+                    <tr className="border-b border-white text-white">
                       <th className="py-2 pr-4 font-medium">Option</th>
                       {criteria.map((crit) => (
                         <th key={crit.id} className="py-2 px-3 font-medium">{crit.name} (w: {crit.weight})</th>
@@ -677,7 +677,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                   </thead>
                   <tbody>
                     {options.map((opt) => (
-                      <tr key={opt.id} className="border-b border-white/5">
+                      <tr key={opt.id} className="border-b border-white">
                         <td className="py-2.5 pr-4 font-medium text-white">{opt.name}</td>
                         {criteria.map((crit) => {
                           const key = `${opt.id}_${crit.id}`
@@ -691,7 +691,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                                   const score = Math.max(1, Math.min(5, parseInt(e.target.value) || 1))
                                   setMatrixScores((prev) => ({ ...prev, [key]: score }))
                                 }}
-                                className="w-12 rounded border border-white/10 bg-black px-2 py-1 text-center text-xs text-[#FFBA2E]"
+                                className="w-12 rounded border border-white bg-black px-2 py-1 text-center text-xs text-[#FFBA2E]"
                               />
                             </td>
                           )
@@ -704,13 +704,13 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
 
               {/* Ranking display */}
               {matrixResults && (
-                <div className="pt-6 border-t border-white/10 space-y-4">
-                  <p className="text-xs uppercase tracking-widest text-slate-400 font-medium">Front-Runner Ranking</p>
+                <div className="pt-6 border-t border-white space-y-4">
+                  <p className="text-xs uppercase tracking-widest text-white font-medium">Front-Runner Ranking</p>
                   <div className="space-y-3">
                     {matrixResults.ranking.map((res, idx) => (
-                      <div key={res.option.id} className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-black p-4">
+                      <div key={res.option.id} className="flex items-center justify-between gap-4 rounded-xl border border-white bg-black p-4">
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-medium ${idx === 0 ? 'bg-[#FFBA2E] text-slate-900' : 'bg-black text-slate-300'}`}>
+                          <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-medium ${idx === 0 ? 'bg-[#FFBA2E] text-black' : 'bg-black text-white'}`}>
                             #{idx + 1}
                           </span>
                           <span className="font-medium text-white truncate">{res.option.name}</span>
@@ -727,36 +727,36 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
           </section>
 
           {/* Step 3: Quick Decide Tools */}
-          <section id="quick" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+          <section id="quick" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
             <div className="text-center mb-10">
               <p className="text-xs font-medium uppercase tracking-widest mb-2" style={{ color: '#FFBA2E' }}>Step 3</p>
               <h2 className="text-3xl font-normal sm:text-4xl">Quick Decide Toolkit</h2>
-              <p className="mt-2 text-slate-400">For lower stakes or quick mental unblocking.</p>
+              <p className="mt-2 text-white">For lower stakes or quick mental unblocking.</p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">
               {/* Coin Flip */}
               <div className="glass rounded-none p-6 space-y-4">
                 <h3 className="text-xl font-medium flex items-center gap-2">🪙 50/50 Coin Flip</h3>
-                <p className="text-xs text-slate-400">Can&apos;t pick between two options? Flip the coin — pay attention to how you feel while it is in the air.</p>
+                <p className="text-xs text-white">Can&apos;t pick between two options? Flip the coin — pay attention to how you feel while it is in the air.</p>
                 <div className="grid grid-cols-2 gap-3">
                   <input
                     aria-label="Coin flip option 1"
                     type="text" placeholder="Option 1" value={coinOpt1}
                     onChange={(e) => setCoinOpt1(e.target.value)}
-                    className="rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
+                    className="rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
                   />
                   <input
                     aria-label="Coin flip option 2"
                     type="text" placeholder="Option 2" value={coinOpt2}
                     onChange={(e) => setCoinOpt2(e.target.value)}
-                    className="rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
+                    className="rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
                   />
                 </div>
                 <button
                   onClick={handleCoinFlip}
                   disabled={coinFlipping}
-                  className="w-full rounded-xl bg-[#FFBA2E] py-3 text-xs font-medium text-slate-900 hover:bg-[#FFBA2E] transition"
+                  className="w-full rounded-xl bg-[#FFBA2E] py-3 text-xs font-medium text-black hover:bg-[#FFBA2E] transition"
                 >
                   {coinFlipping ? 'Flipping…' : '🎲 Flip Coin'}
                 </button>
@@ -770,34 +770,34 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
               {/* 10-10-10 Rule */}
               <div className="glass rounded-none p-6 space-y-4">
                 <h3 className="text-xl font-medium flex items-center gap-2">⏳ 10-10-10 Rule</h3>
-                <p className="text-xs text-slate-400">How will you feel about this choice in 10 minutes, 10 months, and 10 years?</p>
+                <p className="text-xs text-white">How will you feel about this choice in 10 minutes, 10 months, and 10 years?</p>
                 <input
                   aria-label="10-10-10 decision topic"
                   type="text" placeholder="Decision topic…" value={t10_10_10_decision}
                   onChange={(e) => setT10_10_10_decision(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
+                  className="w-full rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
                 />
                 <div className="space-y-2">
                   <input
                     aria-label="How will you feel in 10 minutes?"
                     type="text" placeholder="In 10 Minutes?" value={t10m}
                     onChange={(e) => setT10m(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-slate-200 outline-none"
+                    className="w-full rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none"
                   />
                   <input
                     aria-label="How will you feel in 10 months?"
                     type="text" placeholder="In 10 Months?" value={t10mo}
                     onChange={(e) => setT10mo(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-slate-200 outline-none"
+                    className="w-full rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none"
                   />
                   <input
                     aria-label="How will you feel in 10 years?"
                     type="text" placeholder="In 10 Years?" value={t10y}
                     onChange={(e) => setT10y(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-slate-200 outline-none"
+                    className="w-full rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none"
                   />
                 </div>
-                {t10_10_10_decision.trim() && t10m.trim() && t10mo.trim() && t10y.trim() ? <div className="border border-white/20 p-4 text-sm text-slate-200" role="status">
+                {t10_10_10_decision.trim() && t10m.trim() && t10mo.trim() && t10y.trim() ? <div className="border border-white p-4 text-sm text-white" role="status">
                   <h4 className="mb-2 font-medium">Your longer view: {t10_10_10_decision}</h4>
                   <p>10 minutes: {t10m}</p><p>10 months: {t10mo}</p><p>10 years: {t10y}</p>
                   <p className="mt-3">Which outcome matters most to you? Use that to choose one small next step.</p>
@@ -808,19 +808,19 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
 
           {/* Decision Journal */}
           {userId && (
-            <section id="journal" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+            <section id="journal" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
               <div className="flex items-center justify-between mb-8">
                 <div>
                   <p className="text-xs font-medium uppercase tracking-widest mb-1" style={{ color: '#FFBA2E' }}>History</p>
                   <h2 className="text-3xl font-normal">Decision Journal</h2>
                 </div>
-                <button onClick={fetchJournal} className="text-xs text-slate-500 hover:text-white transition">↻ Refresh</button>
+                <button onClick={fetchJournal} className="text-xs text-white hover:text-white transition">↻ Refresh</button>
               </div>
 
               {journalLoading ? (
-                <p className="text-sm text-slate-500">Loading…</p>
+                <p className="text-sm text-white">Loading…</p>
               ) : journal.length === 0 ? (
-                <p className="glass rounded-none p-6 text-sm text-slate-500">No decisions saved yet — calculate an assessment and tap &quot;Save to Journal&quot;.</p>
+                <p className="glass rounded-none p-6 text-sm text-white">No decisions saved yet — calculate an assessment and tap &quot;Save to Journal&quot;.</p>
               ) : (
                 <div className="space-y-3">
                   {journal.map((item) => {
@@ -834,16 +834,16 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                     return (
                       <div key={item.id} className="glass flex items-center justify-between gap-4 rounded-none px-5 py-4">
                         <div className="flex items-center gap-6 min-w-0 text-sm">
-                          <span className="text-slate-500 shrink-0">
+                          <span className="text-white shrink-0">
                             {new Date(item.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
                           </span>
                           <span className="font-medium text-white truncate">{title}</span>
                           <span className="text-[#FFBA2E] font-medium shrink-0">Score: {confidence}</span>
-                          <span className="text-slate-400 text-xs hidden md:inline truncate">{verdict}</span>
+                          <span className="text-white text-xs hidden md:inline truncate">{verdict}</span>
                         </div>
                         <button
                           onClick={() => handleDeleteJournal(item.id)}
-                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-slate-500 hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E] transition"
+                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-white hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E] transition"
                         >
                           Delete
                         </button>
@@ -856,9 +856,9 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
           )}
 
           {/* Footer */}
-          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-600" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-black" style={{ borderColor: '#FFFFFF' }}>
             <p>© 2026 PLANET SOR7ED · Decision Paralysis Solver</p>
-            <Link href="/" target="_top" className="hover:text-slate-400 transition">← Back to PLANET SOR7ED</Link>
+            <Link href="/" target="_top" className="hover:text-white transition">← Back to PLANET SOR7ED</Link>
           </footer>
         </div>
       </div>

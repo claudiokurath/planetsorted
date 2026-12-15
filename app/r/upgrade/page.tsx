@@ -82,7 +82,7 @@ export default async function UpgradePage() {
         <div className="space-y-3">
           <span className="sor7ed-pill">SOR7ED Plus</span>
           <h1 className="font-bebas text-4xl uppercase text-white sm:text-5xl">Sign in to review Plus</h1>
-          <p className="text-base leading-relaxed text-neutral-300">
+          <p className="text-base leading-relaxed text-white">
             Sign in with your email to continue. No password needed.
           </p>
         </div>
@@ -95,7 +95,7 @@ export default async function UpgradePage() {
         </Link>
 
         <Link href="/membership" className="inline-flex min-h-11 items-center text-base text-[#FFBA2E] underline">Back to membership</Link>
-        <p className="text-sm text-neutral-400 leading-relaxed text-left border-t border-white/10 pt-6">
+        <p className="text-sm text-white leading-relaxed text-left border-t border-white pt-6">
           {disclaimer}
         </p>
       </div>
@@ -111,10 +111,10 @@ export default async function UpgradePage() {
         <p className="text-2xl text-[#FFBA2E]">£5.99 per month</p>
       </div>
 
-      <div className="rounded-none border border-white/10 bg-black p-6 space-y-4">
+      <div className="rounded-none border border-white bg-black p-6 space-y-4">
         <h2 className="font-bebas text-3xl uppercase text-white">Before you subscribe</h2>
-        <p className="text-base leading-relaxed text-neutral-300">Core tools, guidebook content and your saved library are available without a paid membership.</p>
-        <p className="text-base leading-relaxed text-neutral-300">Continue to checkout to review the subscription price and terms before confirming payment.</p>
+        <p className="text-base leading-relaxed text-white">Core tools, guidebook content and your saved library are available without a paid membership.</p>
+        <p className="text-base leading-relaxed text-white">Continue to checkout to review the subscription price and terms before confirming payment.</p>
         <Link href="/contact" className="inline-flex min-h-11 items-center text-base text-[#FFBA2E] underline">Ask a membership question</Link>
       </div>
 
@@ -128,7 +128,7 @@ export default async function UpgradePage() {
           </button>
         </form>
 
-        <p className="text-sm leading-relaxed text-center text-neutral-400">
+        <p className="text-sm leading-relaxed text-center text-white">
           For membership or billing questions, contact{' '}
           <a href="mailto:hello@planetsorted.com" className="inline-flex min-h-11 items-center break-all text-[#FFBA2E] underline">
             hello@planetsorted.com
@@ -138,7 +138,7 @@ export default async function UpgradePage() {
       </div>
 
       <Link href="/membership" className="inline-flex min-h-11 items-center text-base text-[#FFBA2E] underline">Back to membership</Link>
-      <p className="text-sm text-neutral-400 leading-relaxed border-t border-white/10 pt-6">
+      <p className="text-sm text-white leading-relaxed border-t border-white pt-6">
         {disclaimer}
       </p>
     </div>

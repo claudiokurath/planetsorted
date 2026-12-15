@@ -126,17 +126,17 @@ export function TaskBreakdownWizardClient() {
               maxLength={2000}
               required
               placeholder="For example: reply to an email I've been avoiding."
-              className="w-full resize-none rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:border-[#FFBA2E]/60 focus:outline-none focus:ring-1 focus:ring-[#FFBA2E]/40"
+              className="w-full resize-none rounded-lg border border-white bg-black px-4 py-3 text-sm text-white placeholder-white focus:border-[#FFBA2E] focus:outline-none focus:ring-1 focus:ring-[#FFBA2E]"
             />
           </div>
 
           <div>
             <label
               htmlFor="tbw-context"
-              className="mb-2 block text-sm font-medium uppercase tracking-widest text-neutral-400"
+              className="mb-2 block text-sm font-medium uppercase tracking-widest text-white"
             >
               Anything making it harder today?{' '}
-              <span className="normal-case font-normal tracking-normal text-neutral-500">
+              <span className="normal-case font-normal tracking-normal text-white">
                 (You can leave this blank.)
               </span>
             </label>
@@ -147,7 +147,7 @@ export function TaskBreakdownWizardClient() {
               rows={2}
               maxLength={2000}
               placeholder="For example: low energy, not sure where to start, anxious about the reply."
-              className="w-full resize-none rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:border-[#FFBA2E]/60 focus:outline-none focus:ring-1 focus:ring-[#FFBA2E]/40"
+              className="w-full resize-none rounded-lg border border-white bg-black px-4 py-3 text-sm text-white placeholder-white focus:border-[#FFBA2E] focus:outline-none focus:ring-1 focus:ring-[#FFBA2E]"
             />
           </div>
 
@@ -164,16 +164,16 @@ export function TaskBreakdownWizardClient() {
           )}
 
           {/* First-time note */}
-          <p className="text-xs leading-relaxed text-neutral-500">
+          <p className="text-xs leading-relaxed text-white">
             First time? We&rsquo;ll ask you to sign in with a magic link and connect your WhatsApp once.
             After that, your results just arrive.
           </p>
 
           {/* Privacy note */}
-          <p className="text-xs leading-relaxed text-neutral-600">
+          <p className="text-xs leading-relaxed text-black">
             Your answers are used to generate your result. We keep them only as long as needed
             to deliver it and improve the tool.{' '}
-            <Link href="/privacy" className="underline underline-offset-2 hover:text-neutral-400">
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-white">
               Full details in our privacy policy.
             </Link>
           </p>
@@ -190,8 +190,8 @@ export function TaskBreakdownWizardClient() {
       {/* ── LOADING ──────────────────────────────────────────────────────── */}
       {phase === 'loading' && (
         <div role="status" className="flex flex-col items-center gap-6 py-16 text-center">
-          <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-[#FFBA2E]" />
-          <p className="text-sm text-neutral-400">Working on your next step&hellip;</p>
+          <div className="h-10 w-10 animate-spin rounded-full border-2 border-white border-t-[#FFBA2E]" />
+          <p className="text-sm text-white">Working on your next step&hellip;</p>
         </div>
       )}
 
@@ -215,7 +215,7 @@ export function TaskBreakdownWizardClient() {
             </span>
             <div>
               <p className="font-medium text-white">Your next step is ready.</p>
-              <p className="mt-1 text-sm text-neutral-400">
+              <p className="mt-1 text-sm text-white">
                 {data.whatsapp
                   ? 'WhatsApp accepted the message. Delivery has not been confirmed. You can read or copy your next step below.'
                   : data.deliveryStatus === 'failed'
@@ -226,7 +226,7 @@ export function TaskBreakdownWizardClient() {
           </div>
 
           {/* Result card */}
-          <div className="rounded-lg border border-[#FFBA2E]/25 bg-white/4 p-6">
+          <div className="rounded-lg border border-[#FFBA2E] bg-black p-6">
             <p className="mb-1 text-xs font-medium uppercase tracking-widest text-[#FFBA2E]">
               Your next step
             </p>
@@ -239,13 +239,13 @@ export function TaskBreakdownWizardClient() {
           <div className="flex flex-wrap gap-3">
             <button
               onClick={handleCopy}
-              className="rounded-lg border border-white/20 px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:border-white/40"
+              className="rounded-lg border border-white px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:border-white"
             >
               {copied ? 'Copied!' : 'Copy result'}
             </button>
             <button
               onClick={handleReset}
-              className="rounded-lg border border-[#FFBA2E]/30 px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-[#FFBA2E] transition-colors hover:border-[#FFBA2E]/60"
+              className="rounded-lg border border-[#FFBA2E] px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-[#FFBA2E] transition-colors hover:border-[#FFBA2E]"
             >
               Break down a different task
             </button>

@@ -44,7 +44,7 @@ export default function SoundsPage() {
             <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-[#F2F2F2]/25 pt-6">
               <a
                 href={KLOUDAI_URL}
-                className="inline-flex items-center gap-8 border border-[#F2F2F2] bg-[#FFBA2E] px-5 py-3 text-sm font-medium uppercase tracking-[0.12em] text-[#080a0c] transition-transform hover:translate-x-1 hover:translate-y-1"
+                className="inline-flex items-center gap-8 border border-[#F2F2F2] bg-[#FFBA2E] px-5 py-3 text-sm font-medium uppercase tracking-[0.12em] text-[#000000] transition-transform hover:translate-x-1 hover:translate-y-1"
               >
                 Enter KLOUDAI <span aria-hidden="true">↗</span>
               </a>

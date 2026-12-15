@@ -35,26 +35,26 @@ export default function MembershipPage() {
         <PageHeader eyebrow="SOR7ED" title="Start with what helps" description="Core help is available without a paid membership." />
 
         <section aria-label="Membership options" className="grid gap-5 md:grid-cols-2">
-          <div className="flex flex-col border border-white/20 bg-[#0b0b0b] p-6 sm:p-8">
+          <div className="flex flex-col border border-white bg-[#000000] p-6 sm:p-8">
             <h2 className="font-bebas text-3xl uppercase">Start free</h2>
-            <p className="mt-4 text-base leading-relaxed text-neutral-300">Read protocols, try tools and find one useful next step. Sign in when you want to save an item or connect WhatsApp.</p>
+            <p className="mt-4 text-base leading-relaxed text-white">Read protocols, try tools and find one useful next step. Sign in when you want to save an item or connect WhatsApp.</p>
             <Link id="membership-explore-free" href="/tools" className="mt-6 inline-flex min-h-12 items-center justify-center bg-white px-6 py-3 text-base font-medium text-black transition-colors hover:bg-[#FFBA2E]">Explore the toolbox</Link>
           </div>
-          <div className="flex flex-col border border-white/20 bg-[#0b0b0b] p-6 sm:p-8">
+          <div className="flex flex-col border border-white bg-[#000000] p-6 sm:p-8">
             <h2 className="font-bebas text-3xl uppercase">Plus membership</h2>
             <p className="mt-4 text-2xl text-[#FFBA2E]">£5.99 per month</p>
-            <p className="mt-3 text-base leading-relaxed text-neutral-300">Membership is optional. Review the subscription details and the price shown in checkout before you decide.</p>
-            <Link href="/r/upgrade" className="mt-6 inline-flex min-h-12 items-center justify-center border border-white/60 px-6 py-3 text-base font-medium text-white transition-colors hover:bg-white hover:text-black">Review Plus</Link>
+            <p className="mt-3 text-base leading-relaxed text-white">Membership is optional. Review the subscription details and the price shown in checkout before you decide.</p>
+            <Link href="/r/upgrade" className="mt-6 inline-flex min-h-12 items-center justify-center border border-white px-6 py-3 text-base font-medium text-white transition-colors hover:bg-white hover:text-black">Review Plus</Link>
           </div>
         </section>
 
         <section aria-labelledby="membership-questions" className="mt-14">
           <h2 id="membership-questions" className="font-bebas text-3xl uppercase sm:text-4xl">Questions</h2>
-          <div className="mt-6 divide-y divide-white/15">
+          <div className="mt-6 divide-y divide-white">
             {QUESTIONS.map((item) => (
               <div key={item.question} className="py-6">
                 <h3 className="font-bebas text-2xl uppercase">{item.question}</h3>
-                <p className="mt-3 text-base leading-relaxed text-neutral-300">{item.answer}</p>
+                <p className="mt-3 text-base leading-relaxed text-white">{item.answer}</p>
               </div>
             ))}
           </div>

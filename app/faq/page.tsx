@@ -47,13 +47,13 @@ export default function FAQPage() {
               <h2 className="text-2xl sm:text-3xl font-normal uppercase text-white" style={{ fontFamily: "var(--font-anton), Oswald, sans-serif" }}>
                 {faq.q}
               </h2>
-              <p className="text-base sm:text-lg leading-relaxed text-neutral-300">
+              <p className="text-base sm:text-lg leading-relaxed text-white">
                 {faq.a}
               </p>
             </div>
           ))}
         </div>
-        <p className="mt-10 text-base leading-relaxed text-neutral-300">Still need help? <Link href="/contact" className="inline-flex min-h-11 items-center text-[#FFBA2E] underline">Contact SOR7ED</Link>.</p>
+        <p className="mt-10 text-base leading-relaxed text-white">Still need help? <Link href="/contact" className="inline-flex min-h-11 items-center text-[#FFBA2E] underline">Contact SOR7ED</Link>.</p>
       </div>
     </div>
   )

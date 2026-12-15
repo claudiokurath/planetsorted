@@ -1,7 +1,7 @@
 
 .brain-type-profiler{
   --bg:#000; --fg:#fff; --accent:var(--sor7ed-gold, #FFBA2E); --panel:#000;
-  --line:rgba(255,255,255,.16); --muted:rgba(255,255,255,.58);
+  --line:#FFFFFF; --muted:#FFFFFF;
   --display:var(--font-anton),'Arial Narrow',sans-serif;
   --body:var(--font-jost),system-ui,sans-serif;
 }
@@ -31,7 +31,7 @@
 .brain-type-profiler .btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
 .brain-type-profiler .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
 .brain-type-profiler .meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
-.brain-type-profiler .fineprint{font-size:12px;color:#b5b5b5;margin-top:34px;max-width:52ch;line-height:1.6}
+.brain-type-profiler .fineprint{font-size:12px;color:#FFFFFF;margin-top:34px;max-width:52ch;line-height:1.6}
 /* quiz */
 .brain-type-profiler .prog{display:flex;align-items:center;gap:16px;margin-bottom:44px}
 .brain-type-profiler .prog .count{font-family:var(--display);font-size:24px;letter-spacing:.04em;color:var(--accent);min-width:74px}
@@ -52,12 +52,12 @@
 .brain-type-profiler .profile{display:grid;gap:18px;margin:8px 0 0}
 .brain-type-profiler .dim{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
 .brain-type-profiler .dim .lbl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.brain-type-profiler .bar{height:6px;background:rgba(255,255,255,.1);position:relative;border-radius:3px;overflow:hidden}
+.brain-type-profiler .bar{height:6px;background:#FFFFFF;position:relative;border-radius:3px;overflow:hidden}
 .brain-type-profiler .bar > i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
 .brain-type-profiler .cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
 .brain-type-profiler .cols h3{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:500;margin:0 0 12px}
 .brain-type-profiler .cols ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.brain-type-profiler .cols li{font-size:15px;color:rgba(255,255,255,.85);padding-left:16px;position:relative}
+.brain-type-profiler .cols li{font-size:15px;color:#FFFFFF;padding-left:16px;position:relative}
 .brain-type-profiler .cols li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--accent)}
 .brain-type-profiler .tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
 .brain-type-profiler .tool{border:1px solid var(--line);padding:18px 20px;border-radius:2px}

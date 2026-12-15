@@ -9,11 +9,11 @@ export const metadata: Metadata = publicPageMetadata({
 
 export default function TermsPage() {
   return (
-    <article className="mx-auto max-w-2xl px-6 py-12 text-neutral-300">
+    <article className="mx-auto max-w-2xl px-6 py-12 text-white">
       <h1 className="mb-6 font-bebas text-4xl uppercase leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-6xl">Terms of Service</h1>
-      <p className="mb-8 text-sm text-neutral-500">Last updated: August 2026</p>
+      <p className="mb-8 text-sm text-white">Last updated: August 2026</p>
 
-      <p className="mb-6 text-lg leading-relaxed text-neutral-300">
+      <p className="mb-6 text-lg leading-relaxed text-white">
         Welcome to SOR7ED. These terms define how you may use our educational tools, templates, and protocols at planetsorted.com.
       </p>
 
@@ -45,7 +45,7 @@ export default function TermsPage() {
         We build our protocols to be practical and helpful, but we provide them &quot;as is&quot; without any warranty of accuracy or completeness. We are not liable for decisions, outcomes, or financial calculations resulting from your use of Sorted Lab.
       </p>
 
-      <p className="mt-10 text-sm text-neutral-500">
+      <p className="mt-10 text-sm text-white">
         If you have questions about these terms, contact us at <a href="mailto:hello@planetsorted.com" className="text-[#FFBA2E] underline">hello@planetsorted.com</a>.
       </p>
     </article>

@@ -128,7 +128,7 @@ function SliderField({
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="text-sm font-medium text-neutral-200">
+        <label htmlFor={id} className="text-sm font-medium text-white">
           {label}
         </label>
         <span className="text-2xl font-normal text-white" style={{ fontFamily: "var(--font-anton), Oswald, sans-serif" }}>
@@ -147,7 +147,7 @@ function SliderField({
           background: `linear-gradient(to right, #FFBA2E ${(value / max) * 100}%, #374151 ${(value / max) * 100}%)`,
         }}
       />
-      <p className="text-xs text-neutral-500">{sublabel}</p>
+      <p className="text-xs text-white">{sublabel}</p>
     </div>
   )
 }
@@ -348,7 +348,7 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
         <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
 
           {/* Header */}
-          <header className="rounded-none border border-white/10 bg-black p-8 shadow-2xl backdrop-blur">
+          <header className="rounded-none border border-white bg-black p-8 shadow-2xl backdrop-blur">
             <p className="text-xs font-medium uppercase tracking-[0.35em] text-[#FFBA2E]">
               PLANET SOR7ED LAB — Body
             </p>
@@ -358,14 +358,14 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
             >
               Weekly Wins Generator
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-neutral-300">
+            <p className="mt-4 max-w-2xl text-lg text-white">
               Log your week, pick a tone, and generate a publish-ready summary of everything you actually did. Because you did more than you think.
             </p>
 
             {/* Live score preview */}
-            <div className="mt-6 inline-flex items-center gap-4 rounded-none border border-white/10 bg-black px-6 py-4">
+            <div className="mt-6 inline-flex items-center gap-4 rounded-none border border-white bg-black px-6 py-4">
               <div>
-                <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">Live win score</p>
+                <p className="text-xs font-medium uppercase tracking-widest text-white">Live win score</p>
                 <p
                   className="mt-1 text-5xl font-normal leading-[1.12]"
                   style={{ fontFamily: "var(--font-anton), Oswald, sans-serif", color: band.colour }}
@@ -384,12 +384,12 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
           <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
 
             {/* Inputs panel */}
-            <section className="rounded-none border border-white/10 bg-black p-6 shadow-xl backdrop-blur space-y-8">
+            <section className="rounded-none border border-white bg-black p-6 shadow-xl backdrop-blur space-y-8">
               <h2 className="text-lg font-medium text-white">Your week</h2>
 
               {/* Week label */}
               <div className="space-y-1">
-                <label htmlFor="week-label" className="text-sm font-medium text-neutral-200">
+                <label htmlFor="week-label" className="text-sm font-medium text-white">
                   Week label
                 </label>
                 <input
@@ -397,7 +397,7 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
                   type="text"
                   value={weekLabel}
                   onChange={(e) => setWeekLabel(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-black px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none focus:border-[#FFBA2E]"
+                  className="w-full rounded-xl border border-white bg-black px-4 py-2.5 text-sm text-white placeholder-white outline-none focus:border-[#FFBA2E]"
                 />
               </div>
 
@@ -433,9 +433,9 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
 
               {/* Hard thing */}
               <div className="space-y-1">
-                <label htmlFor="hard-thing" className="text-sm font-medium text-neutral-200">
+                <label htmlFor="hard-thing" className="text-sm font-medium text-white">
                   Hard thing you did anyway{' '}
-                  <span className="text-neutral-500">(optional)</span>
+                  <span className="text-white">(optional)</span>
                 </label>
                 <textarea
                   id="hard-thing"
@@ -443,17 +443,17 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
                   onChange={(e) => setHardThing(e.target.value.slice(0, 280))}
                   rows={3}
                   placeholder="e.g. Made a phone call I'd been avoiding for three weeks."
-                  className="w-full resize-none rounded-xl border border-white/10 bg-black px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none focus:border-[#FFBA2E]"
+                  className="w-full resize-none rounded-xl border border-white bg-black px-4 py-2.5 text-sm text-white placeholder-white outline-none focus:border-[#FFBA2E]"
                 />
-                <p className="text-right text-xs text-neutral-500">{hardThing.length}/280</p>
+                <p className="text-right text-xs text-white">{hardThing.length}/280</p>
               </div>
             </section>
 
             {/* Tone + generate panel */}
             <section className="flex flex-col gap-6">
-              <div className="rounded-none border border-white/10 bg-black p-6 shadow-xl backdrop-blur">
+              <div className="rounded-none border border-white bg-black p-6 shadow-xl backdrop-blur">
                 <h2 className="text-lg font-medium text-white">Tone</h2>
-                <p className="mt-1 text-sm text-neutral-400">How do you want to frame this week?</p>
+                <p className="mt-1 text-sm text-white">How do you want to frame this week?</p>
                 <div className="mt-4 flex flex-col gap-3">
                   {([
                     { value: 'proud' as Tone, label: 'Proud', desc: 'Clear, factual, owned' },
@@ -468,17 +468,17 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
                       className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all ${
                         tone === t.value
                           ? 'border-[#FFBA2E] bg-[#FFBA2E]/20 text-white'
-                          : 'border-white/10 bg-black text-neutral-300 hover:border-white/20 hover:bg-[#0A0A0A]/10'
+                          : 'border-white bg-black text-white hover:border-white hover:bg-[#000000]/10'
                       }`}
                     >
                       <span
                         className={`h-4 w-4 shrink-0 rounded-full border-2 transition-all ${
-                          tone === t.value ? 'border-[#FFBA2E] bg-[#FFBA2E]' : 'border-neutral-500'
+                          tone === t.value ? 'border-[#FFBA2E] bg-[#FFBA2E]' : 'border-white'
                         }`}
                       />
                       <span>
                         <span className="font-medium">{t.label}</span>
-                        <span className="ml-2 text-xs text-neutral-400">{t.desc}</span>
+                        <span className="ml-2 text-xs text-white">{t.desc}</span>
                       </span>
                     </button>
                   ))}
@@ -486,8 +486,8 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
               </div>
 
               {/* Score breakdown */}
-              <div className="rounded-none border border-white/10 bg-black p-6 shadow-xl backdrop-blur">
-                <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">Score breakdown</p>
+              <div className="rounded-none border border-white bg-black p-6 shadow-xl backdrop-blur">
+                <p className="text-xs font-medium uppercase tracking-widest text-white">Score breakdown</p>
                 <div className="mt-4 space-y-2 text-sm">
                   {[
                     { label: 'Tasks', value: tasksCompleted },
@@ -495,11 +495,11 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
                     { label: 'Tool uses × 3', value: spiralUses * 3 },
                   ].map((row) => (
                     <div key={row.label} className="flex items-center justify-between">
-                      <span className="text-neutral-400">{row.label}</span>
+                      <span className="text-white">{row.label}</span>
                       <span className="font-medium text-white">+{row.value}</span>
                     </div>
                   ))}
-                  <div className="mt-3 border-t border-white/10 pt-3 flex items-center justify-between font-medium">
+                  <div className="mt-3 border-t border-white pt-3 flex items-center justify-between font-medium">
                     <span>Total</span>
                     <span style={{ color: band.colour }}>{winScore}</span>
                   </div>
@@ -521,7 +521,7 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
               )}
 
               {authChecked && !userId && (
-                <p className="rounded-xl border border-white/10 bg-black px-4 py-3 text-xs text-neutral-400">
+                <p className="rounded-xl border border-white bg-black px-4 py-3 text-xs text-white">
                   Your summary stays in this session. Copy it to keep your results.
                 </p>
               )}
@@ -530,7 +530,7 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
 
           {/* Draft card */}
           {draft && (
-            <section className="rounded-none border border-[#FFBA2E]/40 bg-[#FFBA2E]/10 p-6 shadow-2xl backdrop-blur space-y-4">
+            <section className="rounded-none border border-[#FFBA2E] bg-[#FFBA2E]/10 p-6 shadow-2xl backdrop-blur space-y-4">
               <div className="flex items-start justify-between gap-4 flex-wrap">
                 <div>
                   <p className="text-xs font-medium uppercase tracking-widest text-[#FFBA2E]">Generated draft</p>
@@ -549,15 +549,15 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
                 </span>
               </div>
 
-              <p className="text-sm italic text-neutral-400">{draft.meta}</p>
+              <p className="text-sm italic text-white">{draft.meta}</p>
 
-              <p className="text-base leading-relaxed text-neutral-200">{draft.summary}</p>
+              <p className="text-base leading-relaxed text-white">{draft.summary}</p>
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <button
                   id="copy-draft"
                   onClick={handleCopy}
-                  className="rounded-xl border border-white/20 bg-black px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#0A0A0A]/20 active:scale-95"
+                  className="rounded-xl border border-white bg-black px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#000000]/20 active:scale-95"
                 >
                   {copied ? 'Copied ✓' : 'Copy draft'}
                 </button>
@@ -584,16 +584,16 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
                 </h2>
                 <button
                   onClick={fetchHistory}
-                  className="text-xs text-neutral-500 hover:text-white transition"
+                  className="text-xs text-white hover:text-white transition"
                 >
                   Refresh
                 </button>
               </div>
 
               {historyLoading ? (
-                <p className="text-sm text-neutral-500">Loading…</p>
+                <p className="text-sm text-white">Loading…</p>
               ) : history.length === 0 ? (
-                <p className="rounded-none border border-white/10 bg-black p-6 text-sm text-neutral-500">
+                <p className="rounded-none border border-white bg-black p-6 text-sm text-white">
                   No wins saved yet — generate your first one above.
                 </p>
               ) : (
@@ -603,16 +603,16 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
                     return (
                       <div
                         key={row.id}
-                        className="flex items-start justify-between gap-4 rounded-none border border-white/10 bg-black px-5 py-4 backdrop-blur"
+                        className="flex items-start justify-between gap-4 rounded-none border border-white bg-black px-5 py-4 backdrop-blur"
                       >
                         <div className="min-w-0">
-                          <p className="text-xs text-neutral-500">{formatDate(row.created_at)}</p>
-                          <p className="mt-1 truncate text-sm text-neutral-200">{firstLine}.</p>
+                          <p className="text-xs text-white">{formatDate(row.created_at)}</p>
+                          <p className="mt-1 truncate text-sm text-white">{firstLine}.</p>
                         </div>
                         <button
                           onClick={() => handleDelete(row.id)}
                           aria-label="Delete this entry"
-                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-neutral-500 transition hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E]"
+                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-white transition hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E]"
                         >
                           Delete
                         </button>

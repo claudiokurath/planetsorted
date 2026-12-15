@@ -157,14 +157,14 @@ function generateRecommendations(d: EntryInputs, hydrationTarget: number): Recom
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function FieldLabel({ children, htmlFor }: { children: React.ReactNode; htmlFor: string }) {
-  return <label htmlFor={htmlFor} className="block text-sm font-medium text-slate-300 mb-2">{children}</label>
+  return <label htmlFor={htmlFor} className="block text-sm font-medium text-white mb-2">{children}</label>
 }
 
 function FieldInput({ ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
       {...props}
-      className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-[#FFBA2E] focus:ring-1 focus:ring-[#FFBA2E]/30 transition"
+      className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white placeholder-white outline-none focus:border-[#FFBA2E] focus:ring-1 focus:ring-[#FFBA2E] transition"
     />
   )
 }
@@ -186,7 +186,7 @@ function SliderRow({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="bst-slider w-full h-1.5 rounded-full appearance-none cursor-pointer"
-        style={{ background: `linear-gradient(to right, #FFBA2E ${((value - min) / (max - min)) * 100}%, rgba(255,255,255,0.1) ${((value - min) / (max - min)) * 100}%)` }}
+        style={{ background: `linear-gradient(to right, #FFBA2E ${((value - min) / (max - min)) * 100}%, #FFFFFF ${((value - min) / (max - min)) * 100}%)` }}
       />
       <p className="mt-1 text-center text-xs font-medium text-[#FFBA2E]">{display}</p>
     </div>
@@ -201,7 +201,7 @@ function StatRing({ score }: { score: number }) {
 
   return (
     <svg width="120" height="120" viewBox="0 0 120 120" className="mx-auto">
-      <circle cx="60" cy="60" r={r} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="10" />
+      <circle cx="60" cy="60" r={r} fill="none" stroke="#FFFFFF" strokeWidth="10" />
       <circle
         cx="60" cy="60" r={r} fill="none"
         stroke={col} strokeWidth="10"
@@ -217,9 +217,9 @@ function StatRing({ score }: { score: number }) {
 }
 
 const REC_STYLES: Record<RecType, string> = {
-  good: 'border-[#FFBA2E]/30 bg-[#FFBA2E]/10 text-[#FFBA2E]',
-  warn: 'border-[#FFBA2E]/30 bg-[#FFBA2E]/10 text-[#FFBA2E]',
-  bad:  'border-[#FFBA2E]/30 bg-[#FFBA2E]/10 text-[#FFBA2E]',
+  good: 'border-[#FFBA2E] bg-[#FFBA2E]/10 text-[#FFBA2E]',
+  warn: 'border-[#FFBA2E] bg-[#FFBA2E]/10 text-[#FFBA2E]',
+  bad:  'border-[#FFBA2E] bg-[#FFBA2E]/10 text-[#FFBA2E]',
 }
 
 // ─── Main component ───────────────────────────────────────────────────────────
@@ -365,7 +365,7 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
           background: #FFBA2E; border: none; cursor: pointer;
         }
         .bst-slider:focus::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(255,186,46,0.35); }
-        .glass { background: #000000; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); }
+        .glass { background: #000000; border: 1px solid #FFFFFF; backdrop-filter: blur(12px); }
         @keyframes bst-fade-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
         .bst-fade { animation: bst-fade-in .4s ease both; }
       `}</style>
@@ -392,26 +392,26 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
                 </span>{' '}
                 performance
               </h1>
-              <p className="mt-5 text-lg text-slate-400 max-w-lg">
+              <p className="mt-5 text-lg text-white max-w-lg">
                 Log your daily biometrics — weight, activity, sleep, stress and more — and get a personalized hydration target plus AI-style recommendations, instantly.
               </p>
 
-              <div className="mt-10 flex items-center gap-10 text-sm text-slate-500">
-                <div><span className="block text-2xl font-medium text-slate-100">{history.length || '—'}</span>Entries Logged</div>
+              <div className="mt-10 flex items-center gap-10 text-sm text-white">
+                <div><span className="block text-2xl font-medium text-white">{history.length || '—'}</span>Entries Logged</div>
                 {history.length > 0 && (() => {
                   const scores = history.map(h => { try { return JSON.parse(h.output_text)?.score || 0 } catch { return 0 } })
                   const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
-                  return <div><span className="block text-2xl font-medium text-slate-100">{avg}</span>Avg. Score</div>
+                  return <div><span className="block text-2xl font-medium text-white">{avg}</span>Avg. Score</div>
                 })()}
               </div>
             </div>
 
             {/* Snapshot card */}
             <div className="glass rounded-none p-8 shadow-2xl">
-              <p className="text-xs uppercase tracking-widest text-slate-400 font-medium">Today&apos;s Snapshot</p>
+              <p className="text-xs uppercase tracking-widest text-white font-medium">Today&apos;s Snapshot</p>
               <div className="mt-6 flex justify-center">
                 {result ? <StatRing score={result.score} /> : (
-                  <div className="flex h-32 items-center justify-center text-slate-600 text-sm">
+                  <div className="flex h-32 items-center justify-center text-black text-sm">
                     Complete a check-in to see your score
                   </div>
                 )}
@@ -420,11 +420,11 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
                 <div className="mt-6 grid grid-cols-2 gap-4 text-center bst-fade">
                   <div className="rounded-none py-4 px-2" style={{ background: '#000000' }}>
                     <p className="text-lg font-medium text-[#FFBA2E]">{result.hydrationTarget.toLocaleString()}ml</p>
-                    <p className="text-xs text-slate-400 mt-1">Hydration Target</p>
+                    <p className="text-xs text-white mt-1">Hydration Target</p>
                   </div>
                   <div className="rounded-none py-4 px-2" style={{ background: '#000000' }}>
                     <p className="text-lg font-medium text-[#FFBA2E]">{MOOD_EMOJI[result.mood]} {result.mood}</p>
-                    <p className="text-xs text-slate-400 mt-1">Mood</p>
+                    <p className="text-xs text-white mt-1">Mood</p>
                   </div>
                 </div>
               )}
@@ -432,11 +432,11 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
           </section>
 
           {/* ── Check-In Form ── */}
-          <section className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+          <section className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
             <div className="text-center mb-10">
               <p className="text-xs font-medium uppercase tracking-widest mb-2" style={{ color: '#FFBA2E' }}>Daily Check-In</p>
               <h2 className="text-3xl font-normal sm:text-4xl">Log Today&apos;s Biometric State</h2>
-              <p className="mt-3 text-slate-400 max-w-lg mx-auto">Fill in what you know — the engine calculates your personalized hydration target and biometric score instantly.</p>
+              <p className="mt-3 text-white max-w-lg mx-auto">Fill in what you know — the engine calculates your personalized hydration target and biometric score instantly.</p>
             </div>
 
             <form onSubmit={handleAnalyze} className="glass rounded-none p-6 md:p-10 grid md:grid-cols-2 gap-7">
@@ -457,7 +457,7 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
                 <FieldLabel htmlFor="bst-caffeine">☕ Caffeine (mg)</FieldLabel>
                 <FieldInput id="bst-caffeine" type="number" min={0} max={500} step={10} placeholder="e.g. 150"
                   value={inputs.caffeine_intake || ''} onChange={(e) => set('caffeine_intake', parseFloat(e.target.value) || 0)} />
-                <p className="mt-1 text-xs text-slate-500">1 espresso ≈ 63mg · 1 coffee ≈ 95mg · 1 energy drink ≈ 80mg</p>
+                <p className="mt-1 text-xs text-white">1 espresso ≈ 63mg · 1 coffee ≈ 95mg · 1 energy drink ≈ 80mg</p>
               </div>
 
               {/* Alcohol */}
@@ -465,7 +465,7 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
                 <FieldLabel htmlFor="bst-alcohol">🍷 Alcohol (units)</FieldLabel>
                 <FieldInput id="bst-alcohol" type="number" min={0} max={5} step={0.5} placeholder="e.g. 1"
                   value={inputs.alcohol_intake || ''} onChange={(e) => set('alcohol_intake', parseFloat(e.target.value) || 0)} />
-                <p className="mt-1 text-xs text-slate-500">1 unit ≈ 1 small glass of wine or 1 beer</p>
+                <p className="mt-1 text-xs text-white">1 unit ≈ 1 small glass of wine or 1 beer</p>
               </div>
 
               {/* Temperature */}
@@ -511,7 +511,7 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
                   id="bst-mood"
                   value={inputs.mood}
                   onChange={(e) => set('mood', e.target.value as Mood)}
-                  className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E] transition"
+                  className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E] transition"
                 >
                   {(['Energized', 'Balanced', 'Tired', 'Foggy', 'Anxious', 'Low'] as Mood[]).map((m) => (
                     <option key={m} value={m}>{MOOD_EMOJI[m]} {m}</option>
@@ -528,7 +528,7 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
                   value={inputs.notes}
                   onChange={(e) => set('notes', e.target.value)}
                   placeholder="Anything else worth noting today?"
-                  className="w-full resize-none rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-[#FFBA2E] transition"
+                  className="w-full resize-none rounded-xl border border-white bg-black px-4 py-3 text-sm text-white placeholder-white outline-none focus:border-[#FFBA2E] transition"
                 />
               </div>
 
@@ -536,13 +536,13 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
                 <button
                   type="submit" data-tool-primary
                   disabled={saving}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-medium text-slate-900 shadow-lg transition hover:opacity-90 active:scale-95 disabled:opacity-60"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-medium text-black shadow-lg transition hover:opacity-90 active:scale-95 disabled:opacity-60"
                   style={{ background: '#FFBA2E' }}
                 >
                   {saving ? '⏳ Saving…' : '✨ Analyze Check-In'}
                 </button>
                 {authChecked && !userId && (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-white">
                     These results stay in this session; they are not saved to your account.
                   </p>
                 )}
@@ -553,7 +553,7 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
 
           {/* ── Results ── */}
           {result && (
-            <section ref={resultsRef} className="py-14 border-t bst-fade" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+            <section ref={resultsRef} className="py-14 border-t bst-fade" style={{ borderColor: '#FFFFFF' }}>
               <div className="text-center mb-10">
                 <p className="text-xs font-medium uppercase tracking-widest mb-2" style={{ color: '#FFBA2E' }}>Your Insights</p>
                 <h2 className="text-3xl font-normal sm:text-4xl">AI-Powered Recommendations</h2>
@@ -562,19 +562,19 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
               {/* Score cards */}
               <div className="grid md:grid-cols-3 gap-6 mb-8">
                 <div className="glass rounded-none p-6 text-center">
-                  <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-4">Biometric State Score</p>
+                  <p className="text-xs uppercase tracking-widest text-white font-medium mb-4">Biometric State Score</p>
                   <p className={`text-5xl font-normal ${scoreBand(result.score)}`}>{result.score}</p>
-                  <p className="mt-2 text-sm font-medium text-slate-300">{scoreLabel(result.score)}</p>
+                  <p className="mt-2 text-sm font-medium text-white">{scoreLabel(result.score)}</p>
                 </div>
                 <div className="glass rounded-none p-6 text-center">
-                  <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-4">Personalized Hydration</p>
+                  <p className="text-xs uppercase tracking-widest text-white font-medium mb-4">Personalized Hydration</p>
                   <p className="text-5xl font-normal text-[#FFBA2E]">{result.hydrationTarget.toLocaleString()}</p>
-                  <p className="mt-2 text-sm font-medium text-slate-300">ml / day</p>
+                  <p className="mt-2 text-sm font-medium text-white">ml / day</p>
                 </div>
                 <div className="glass rounded-none p-6 text-center">
-                  <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-4">Hydration Progress</p>
+                  <p className="text-xs uppercase tracking-widest text-white font-medium mb-4">Hydration Progress</p>
                   <p className="text-5xl font-normal text-[#FFBA2E]">{hydrationPct}%</p>
-                  <p className="mt-2 text-sm font-medium text-slate-300">of daily target reached</p>
+                  <p className="mt-2 text-sm font-medium text-white">of daily target reached</p>
                 </div>
               </div>
 
@@ -595,19 +595,19 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
 
           {/* ── History ── */}
           {userId && (
-            <section className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+            <section className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
               <div className="flex items-center justify-between mb-8">
                 <div>
                   <p className="text-xs font-medium uppercase tracking-widest mb-1" style={{ color: '#FFBA2E' }}>Track Progress</p>
                   <h2 className="text-3xl font-normal">Check-In History</h2>
                 </div>
-                <button onClick={fetchHistory} className="text-xs text-slate-500 hover:text-white transition">↻ Refresh</button>
+                <button onClick={fetchHistory} className="text-xs text-white hover:text-white transition">↻ Refresh</button>
               </div>
 
               {historyLoading ? (
-                <p className="text-sm text-slate-500">Loading…</p>
+                <p className="text-sm text-white">Loading…</p>
               ) : history.length === 0 ? (
-                <p className="glass rounded-none p-6 text-sm text-slate-500">No check-ins yet — log your first one above.</p>
+                <p className="glass rounded-none p-6 text-sm text-white">No check-ins yet — log your first one above.</p>
               ) : (
                 <div className="space-y-3">
                   {history.map((row) => {
@@ -621,17 +621,17 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
                     return (
                       <div key={row.id} className="glass flex items-center justify-between gap-4 rounded-none px-5 py-4">
                         <div className="flex items-center gap-6 min-w-0 text-sm">
-                          <span className="text-slate-500 shrink-0">
+                          <span className="text-white shrink-0">
                             {new Date(row.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                           </span>
                           <span className="font-medium text-[#FFBA2E]">Score: {score}</span>
-                          <span className="text-slate-400 hidden sm:block">Hydration: {hydration}</span>
-                          <span className="text-slate-400 hidden md:block">Mood: {mood}</span>
+                          <span className="text-white hidden sm:block">Hydration: {hydration}</span>
+                          <span className="text-white hidden md:block">Mood: {mood}</span>
                         </div>
                         <button
                           onClick={() => handleDelete(row.id)}
                           aria-label="Delete"
-                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-slate-500 transition hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E]"
+                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-white transition hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E]"
                         >
                           Delete
                         </button>
@@ -644,7 +644,7 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
           )}
 
           {/* ── About ── */}
-          <section className="py-14 border-t grid md:grid-cols-3 gap-8 text-center" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+          <section className="py-14 border-t grid md:grid-cols-3 gap-8 text-center" style={{ borderColor: '#FFFFFF' }}>
             {[
               { icon: '💧', title: 'Personalized Hydration', body: 'Your target adapts daily to weight, activity, caffeine, alcohol, and climate.' },
               { icon: '🧠', title: 'AI-Style Insights', body: 'A rule-based recommendation engine flags what\'s helping — and hurting — your state.' },
@@ -653,16 +653,16 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
               <div key={title} className="glass rounded-none p-8">
                 <span className="text-3xl">{icon}</span>
                 <h3 className="mt-4 mb-2 text-lg font-medium">{title}</h3>
-                <p className="text-sm text-slate-400">{body}</p>
+                <p className="text-sm text-white">{body}</p>
               </div>
             ))}
           </section>
 
           {/* ── Footer ── */}
-          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-600"
-            style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-black"
+            style={{ borderColor: '#FFFFFF' }}>
             <p>© 2026 PLANET SOR7ED · Biometric State Tracker · Not medical advice.</p>
-            <Link href="/" target="_top" className="hover:text-slate-400 transition">← Back to PLANET SOR7ED</Link>
+            <Link href="/" target="_top" className="hover:text-white transition">← Back to PLANET SOR7ED</Link>
           </footer>
 
         </div>

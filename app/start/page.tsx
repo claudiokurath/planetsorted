@@ -45,7 +45,7 @@ export default function StartHerePage() {
           <h1 className="font-bebas text-4xl uppercase leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-6xl">
             What would help right now?
           </h1>
-          <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-neutral-400">
+          <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-white">
             Choose the closest match. You can change direction whenever you need to.
           </p>
         </div>
@@ -57,14 +57,14 @@ export default function StartHerePage() {
               key={card.id}
               id={card.id}
               href={card.href}
-              className="group flex flex-col gap-4 rounded-xl border border-white/10 bg-white/3 p-8 transition-all duration-200 hover:border-[#FFBA2E]/40 hover:bg-white/5"
+              className="group flex flex-col gap-4 rounded-xl border border-white bg-black p-8 transition-all duration-200 hover:border-[#FFBA2E] hover:bg-[#FFBA2E]/15"
             >
               <span className="text-3xl">{card.emoji}</span>
               <div>
                 <h2 className="font-bebas text-2xl uppercase tracking-normal text-white sm:text-3xl">
                   {card.heading}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-400">{card.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-white">{card.body}</p>
               </div>
               <span className="mt-auto inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-[#FFBA2E] transition-gap group-hover:gap-3">
                 {card.cta}
@@ -90,7 +90,7 @@ export default function StartHerePage() {
           <Link
             id="start-browse-all"
             href="/tools"
-            className="text-sm text-neutral-500 underline underline-offset-4 transition-colors hover:text-neutral-300"
+            className="text-sm text-white underline underline-offset-4 transition-colors hover:text-white"
           >
             Nothing quite fits? Browse all topics
           </Link>

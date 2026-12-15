@@ -9,11 +9,11 @@ export const metadata: Metadata = publicPageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto max-w-2xl px-6 py-12 text-neutral-300">
+    <article className="mx-auto max-w-2xl px-6 py-12 text-white">
       <h1 className="mb-6 font-bebas text-4xl uppercase leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-6xl">Privacy Policy</h1>
-      <p className="mb-8 text-sm text-neutral-500">Last updated: August 2026</p>
+      <p className="mb-8 text-sm text-white">Last updated: August 2026</p>
 
-      <p className="mb-6 text-lg leading-relaxed text-neutral-300">
+      <p className="mb-6 text-lg leading-relaxed text-white">
         We believe privacy policies should be written in plain English, not legalese. Here is exactly how we handle your data, what we collect, and why.
       </p>
 
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
         You have the right to access your data or delete it at any time. We support instant, complete deletion. You can click <strong>Permanently Delete My Account</strong> directly inside your dashboard settings. This instantly purges all of your settings, library cards, credits, and linked contact profiles from our database.
       </p>
 
-      <p className="mt-10 text-sm text-neutral-500">
+      <p className="mt-10 text-sm text-white">
         If you have any questions about this policy, drop us an email at <a href="mailto:hello@planetsorted.com" className="text-[#FFBA2E] underline">hello@planetsorted.com</a>.
       </p>
     </article>
