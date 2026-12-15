@@ -71,16 +71,16 @@ export async function CollectionCatalog({ type, heading, description }: Collecti
       </header>
 
       {result.status === 'error' ? (
-        <div className="border border-white p-6 sm:p-8">
-          <p role="alert" className="text-base text-white">We couldn’t load the {label} right now. Please try again.</p>
+        <div className="s7g-alert">
+          <p role="alert">We couldn’t load the {label} right now. Please try again.</p>
           {/* A normal navigation reloads the server query rather than reusing
               an in-memory Next.js route result from the failed request. */}
-          <a href={route} className="mt-5 inline-flex min-h-12 items-center justify-center bg-white px-6 text-base font-medium text-black hover:bg-[#FFBA2E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFBA2E]">
+          <a href={route} className="s7g-btn">
             Try again →
           </a>
         </div>
       ) : result.items.length === 0 ? (
-        <p className="border border-white p-6 text-base text-white">No {label} have been published yet. Please check back soon.</p>
+        <div className="s7g-alert"><p>No {label} have been published yet. Please check back soon.</p></div>
       ) : (
         <CatalogBrowser items={result.items} type={type} />
       )}

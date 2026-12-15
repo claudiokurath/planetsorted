@@ -348,9 +348,9 @@ export function WeeklyWinsApp({ legacyHistory = false }: { legacyHistory?: boole
         <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
 
           {/* Header */}
-          <header className="rounded-none border border-white bg-black p-8 shadow-2xl backdrop-blur">
+          <header data-s7-hero className="rounded-none border border-white bg-black p-8 shadow-2xl backdrop-blur">
             <p className="text-xs font-medium uppercase tracking-[0.35em] text-[#FFBA2E]">
-              PLANET SOR7ED LAB — Body
+              Body · Tool
             </p>
             <h1
               className="mt-3 text-6xl sm:text-5xl lg:text-6xl font-normal uppercase leading-[1.1] tracking-normal"

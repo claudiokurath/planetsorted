@@ -80,13 +80,13 @@ export function MobileNav() {
     },
     {
       href: '/tools',
-      label: 'Toolbox',
+      label: 'Tools',
       match: (p: string) => p === '/tools' || p.startsWith('/tools/'),
       icon: ICONS.toolbox,
     },
     {
       href: '/guidebooks',
-      label: 'Guidebooks',
+      label: 'Guides',
       match: (p: string) => p === '/guidebooks' || p.startsWith('/guidebooks/'),
       icon: ICONS.guide,
     },

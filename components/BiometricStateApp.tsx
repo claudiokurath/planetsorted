@@ -380,7 +380,7 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
 
           {/* ── Hero ── */}
           <section className="py-16 md:py-24 grid gap-12 md:grid-cols-2 items-center">
-            <div>
+            <div data-s7-hero>
               <span className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium uppercase tracking-wider"
                 style={{ borderColor: 'rgba(255,186,46,0.3)', background: 'rgba(255,186,46,0.05)', color: '#FFBA2E' }}>
                 ✨ AI-Powered Insights

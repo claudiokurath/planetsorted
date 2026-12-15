@@ -236,3 +236,54 @@
 /* On narrow phones give the text more room. */
 @media (max-width: 560px) { .s7p-card { aspect-ratio: auto; min-height: 300px; } .s7p-h, .s7p-text { width: 60cqw; } .s7p-art { top: auto; bottom: 18%; width: 42cqw; height: 42cqw; } }
 @media (prefers-reduced-motion: reduce) { .s7p-card, .s7p-card *, .s7p-art svg { animation: none !important; transition: none !important; } }
+
+/* Small extras for the remaining pages */
+.s7g .s7g-yellow .s7g-yellow-tag { display: inline-block; font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; background: #000; color: var(--y) !important; padding: 6px 10px; margin: 0 0 14px; }
+.s7g-article .s7g-fine { font-size: 14px; line-height: 1.55; border-top: 2px solid #fff; padding-top: 18px; margin-top: 28px; }
+.s7g-install h2 { font: 400 24px/1.1 var(--display); text-transform: uppercase; color: var(--y); margin: 0; }
+.s7g-install > div { margin-top: 20px !important; }
+.s7g-install button { min-height: 56px; padding: 12px 26px; background: var(--y); color: #000; border: 2px solid #000; box-shadow: 6px 6px 0 #fff; font: 400 22px/1 var(--display); text-transform: uppercase; }
+.s7g-proto form { display: contents; }
+.s7g-proto button.s7g-btn { cursor: pointer; }
+
+/* WhatsApp tools inside the frame */
+.s7g-tool-top { max-width: 632px; margin: 0 auto; padding: 14px 0 10px; display: flex; justify-content: space-between; align-items: center; font: 400 13px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 680px) { .s7g-tool-top { padding-inline: 24px; } }
+.s7g-tool-top a { color: #fff; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.s7g-tool-top a:hover { color: var(--y); }
+.s7g-tool-top span { color: var(--y); white-space: nowrap; }
+.s7g-tool-name { font: 400 clamp(2.2rem, 6vw, 3.4rem)/.98 var(--display); text-transform: uppercase; text-wrap: balance; margin: 0; color: #000; }
+.s7g-tool .sorted-tool-app { max-width: 680px; margin: 0 auto; padding: 0 24px 48px; font-family: var(--body); font-weight: 300; color: #fff; }
+.s7g-tool .sorted-tool-app :is(h1, h2, h3) { font-family: var(--display); color: #fff; }
+.s7g-tool .sorted-tool-app .glass,
+.s7g-tool .sorted-tool-app section[class*="border"],
+.s7g-tool .sorted-tool-app header[class*="border"] { border: 2px solid #fff !important; border-radius: 14px !important; background: #000 !important; }
+.s7g-tool .sorted-tool-app header[class*="border"] { border-top: 2px solid #fff !important; }
+.s7g-tool .sorted-tool-app section[id] { border-width: 2px 0 0 !important; border-radius: 0 !important; }
+.s7g-tool .sorted-tool-app :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), select, textarea) { border: 2px solid #fff; border-radius: 10px; background: #000; color: #fff; }
+.s7g-tool .sorted-tool-app :is(input, select, textarea):focus { border-color: var(--y); outline: none; }
+.s7g-tool .sorted-tool-app [data-tool-primary] { background: var(--y) !important; color: #000 !important; border: 2px solid #000; box-shadow: 6px 6px 0 #fff; font: 400 22px/1 var(--display); border-radius: 0; transition: transform 180ms, box-shadow 180ms; }
+.s7g-tool .sorted-tool-app [data-tool-primary]:hover:not(:disabled) { background: var(--y) !important; transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #fff; }
+.s7g-tool .sorted-tool-app [data-tool-primary]:disabled { background: #fff !important; box-shadow: none; }
+.s7g-tool .sorted-tool-task-heading { margin: 24px 0 20px; }
+@media print { .s7g-tool-top, .s7g-tool-title { display: none !important; } }
+
+.s7g-tool .sorted-tool-app :is(.max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl) { max-width: none; padding-left: 0; padding-right: 0; }
+.s7g-tool .sorted-tool-app > * > :is(div, .min-h-screen) { min-height: 0; }
+.s7g-tool .sorted-tool-app :is([class*="md:grid-cols"], [class*="lg:grid-cols"]) { grid-template-columns: minmax(0, 1fr) !important; }
+.s7g-tool .sorted-tool-app section:has(> [data-s7-hero]) { padding-block: 8px 20px !important; gap: 24px; }
+.s7g-tool .sorted-tool-app > div > :is(.py-10, .py-12, .py-16) , .s7g-tool .sorted-tool-app .py-10 { padding-top: 8px; }
+.s7g-tool .sorted-tool-app [data-s7-hero][data-s7-hero] { background: var(--y) !important; color: #000 !important; border: 0 !important; border-radius: 14px !important; padding: 36px 28px 32px !important; box-shadow: none !important; margin: 8px 0 0 !important; }
+.s7g-tool [data-s7-hero] * { color: #000 !important; }
+.s7g-tool [data-s7-hero] :is(button, a) { background: #000 !important; color: var(--y) !important; border: 2px solid #000 !important; border-radius: 999px !important; padding: 10px 18px !important; min-height: 44px; box-shadow: none !important; }
+.s7g-tool [data-s7-hero] :is(button, a) * { color: var(--y) !important; }
+.s7g-tool [data-s7-hero] :is(img, svg, canvas, [class*="border"]):not(button):not(a) { border-color: #000 !important; }
+.s7g-tool [data-s7-hero] h1 { font: 400 clamp(2.4rem, 6.4vw, 3.6rem)/.98 var(--display) !important; text-transform: uppercase; margin-top: 0 !important; }
+.s7g-tool [data-s7-hero] > :is(span, p):first-child { display: inline-flex; background: #000 !important; color: var(--y) !important; border: 0 !important; border-radius: 0 !important; font: 400 11px/1 var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px !important; margin: 0 0 16px !important; }
+.s7g-tool [data-s7-hero] > h1 + p, .s7g-tool [data-s7-hero] > p:last-child { font: 300 18px/1.5 var(--body) !important; }
+.s7g-tool .sorted-tool-app a:not([class]) { display: inline; min-height: 0; color: #fff; text-decoration: underline; text-decoration-color: var(--y); }
+.s7g-tool .sorted-tool-app p a { display: inline !important; min-height: 0 !important; }
+.s7g-tool [data-s7-hero] .bg-black { background: #000 !important; border-color: #000 !important; border-radius: 10px; }
+.s7g-tool [data-s7-hero] .bg-black, .s7g-tool [data-s7-hero] .bg-black * { color: #fff !important; }
+.s7g-tool [data-s7-hero] .bg-black :is(.text-5xl, .text-\[\#FFBA2E\]) { color: var(--y) !important; }
+.s7g-tool [data-s7-hero] .bg-black > .bg-black { background: #fff !important; }

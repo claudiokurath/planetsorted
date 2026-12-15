@@ -107,7 +107,7 @@ export function TaskBreakdownWizardClient() {
   return (
     <StandaloneToolShell title="Task Breakdown Wizard" category="Mind">
     <div className="mx-auto max-w-2xl">
-      <header className="sorted-tool-task-heading"><h1>Task Breakdown Wizard</h1><p>Turn big ideas into clear, actionable plans.</p></header>
+      <header data-s7-hero className="sorted-tool-task-heading"><h1>Task Breakdown Wizard</h1><p>Turn big ideas into clear, actionable plans.</p></header>
       {/* ── FORM ─────────────────────────────────────────────────────────── */}
       {(phase === 'form' || phase === 'error') && (
         <form onSubmit={handleSubmit} className="space-y-6">

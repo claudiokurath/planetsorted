@@ -323,19 +323,14 @@ p {
 }
 @media (max-width: 380px) { .sorted-about-domains { grid-template-columns: 1fr; } }
 
-/* White ink on dark surfaces; inherit dark ink on light surfaces. */
+/* The SOR7ED wordmark: white letters with the yellow scribble O (dark surfaces). */
 .sorted-brand-logo {
   display: inline-block;
   flex-shrink: 0;
-  aspect-ratio: 1832 / 430;
-  background-color: currentColor;
-  mask-image: url('/images/sor7ed-logo-white.png');
-  mask-mode: luminance;
-  mask-size: contain;
-  mask-position: center;
-  mask-repeat: no-repeat;
+  aspect-ratio: 2196 / 494;
+  background: url('/images/sor7ed-logo.png') center / contain no-repeat;
 }
-@media print { .sorted-brand-logo { color: black !important; print-color-adjust: exact; } }
+@media print { .sorted-brand-logo { aspect-ratio: 1832 / 430; background: black !important; mask: url('/images/sor7ed-logo-white.png') center / contain no-repeat luminance; print-color-adjust: exact; } }
 
 /* Standalone apps: the same black, white and warm-yellow language as Gamma. */
 .sorted-tool-app {

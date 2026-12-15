@@ -44,7 +44,7 @@ export default function TermsPage() {
 
       <h2>Warranties & Liability</h2>
       <p>
-        We build our protocols to be practical and helpful, but we provide them &quot;as is&quot; without any warranty of accuracy or completeness. We are not liable for decisions, outcomes, or financial calculations resulting from your use of Sorted Lab.
+        We build our protocols to be practical and helpful, but we provide them &quot;as is&quot; without any warranty of accuracy or completeness. We are not liable for decisions, outcomes, or financial calculations resulting from your use of our guides and tools.
       </p>
 
       <p>

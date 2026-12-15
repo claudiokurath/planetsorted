@@ -11,7 +11,7 @@ export function GammaCollectionPage({ collection }: { collection: keyof typeof C
 
   return (
     <S7Page>
-      <S7Cover title={copy.title} eyebrow={guidebook ? 'Guides · Read at your pace' : 'Toolbox · One clear next step'} lede={copy.description} />
+      <S7Cover title={copy.title} eyebrow={guidebook ? 'Workshop · Guides' : 'Workshop · Tools'} lede={copy.description} />
 
       <div className="s7g-catalog">
         <CollectionCatalog type={guidebook ? 'Article' : 'Tool'} />
