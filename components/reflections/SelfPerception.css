@@ -419,3 +419,13 @@
 .self-perception-app .opt:hover { background:#fff; }
 .self-perception-app :is(.readout,.prevcell,.finding) { background:#000000; }
 @media print { .self-perception-app { --paper:#fff; --paper-2:#FFFFFF; --paper-3:#FFFFFF; --ink:#000; --ink-2:#000000; --ink-3:#000000; --rule:#000000; --rule-2:#000000; } }
+
+/* Shared SOR7ED page frame (15 Dec 2026): Roboto Light body, Anton buttons,
+   rounded white cards. Same values as components/page/s7.css. */
+.self-perception-app{ --sans:var(--font-guide-body),'Roboto',system-ui,sans-serif; font-size:17px; font-weight:300 }
+.self-perception-app .btn{ border-radius:10px; font-family:var(--serif); font-size:20px; letter-spacing:.02em; font-weight:400 }
+.self-perception-app .btn:hover{ background:#fff }
+.self-perception-app .btn-ghost{ border-radius:10px; border-color:#fff }
+.self-perception-app .btn-ghost:hover{ background:#000; box-shadow:inset 0 0 0 2px var(--oxide); border-color:var(--oxide) }
+.self-perception-app :is(.panel,.readout,.prevcell,.finding,.sharecard,.cell-ch,.cell-glyph,.rulecard,.opt,.cue){ border-radius:14px }
+.self-perception-app .opt:hover,.self-perception-app button.cell-glyph:hover{ background:var(--oxide); border-color:var(--oxide); color:#000 }

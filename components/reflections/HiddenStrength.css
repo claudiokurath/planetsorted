@@ -41,3 +41,26 @@
 .hs-rail li { border-color:#0004; }
 .hs-rail li[aria-current="step"], .hs-rail li[aria-current="step"] span { color:#000; font-weight:600; }
 .hs-rail h2 { color:#000; }
+
+/* Shared SOR7ED page frame (15 Dec 2026): one 680px column, yellow title card,
+   white answer cards. Same values as components/page/s7.css. */
+.hidden-strength-app { display:block; max-width:680px; font-family:var(--font-guide-body),'Roboto',system-ui,sans-serif; font-size:17px; }
+.hidden-strength-app .hs-rail { display:none; }
+.hidden-strength-app .hs-stage { padding:16px 24px 56px; }
+.hidden-strength-app .hs-topline { margin-bottom:20px; }
+.hidden-strength-app h1 { font-size:clamp(2.2rem,5vw,3.4rem); line-height:1.02; }
+.hs-titlecard { background:var(--hs-gold); color:#000; border-radius:14px; padding:36px 28px 30px; }
+.hs-titlecard .hs-eyebrow { display:inline-block; background:#000; color:var(--hs-gold); padding:6px 10px; margin:0; }
+.hs-titlecard h1, .hs-titlecard h1 em, .hs-titlecard .hs-lede { color:#000; }
+.hs-titlecard h1 { margin:18px 0 14px; }
+.hs-titlecard .hs-lede { margin:0; }
+.hs-primary { border-radius:10px; font-family:var(--font-anton),sans-serif; font-weight:400; font-size:20px; text-transform:uppercase; letter-spacing:.02em; min-height:52px; }
+.hs-options button, .hs-ratings button, .hs-words span, .hs-pair > div { background:#fff; color:#000; border:2px solid #fff; border-radius:14px; font-weight:400; }
+.hs-options button > span { display:grid; place-items:center; min-width:30px; height:30px; border-radius:50%; background:var(--hs-gold); color:#000; }
+.hs-options button:hover, .hs-options button[aria-pressed="true"], .hs-ratings button:hover, .hs-ratings button[aria-pressed="true"] { background:var(--hs-gold); border-color:var(--hs-gold); color:#000; }
+.hs-options button:hover > span, .hs-options button[aria-pressed="true"] > span { background:#000; color:var(--hs-gold); }
+.hs-pair span { color:#000 !important; }
+.hs-rule { border:2px solid var(--hs-gold); border-radius:14px; }
+.hs-note { border:2px solid var(--hs-gold); border-radius:14px; }
+.hs-highlight { border-radius:14px; }
+.hs-task textarea { border-radius:14px; }

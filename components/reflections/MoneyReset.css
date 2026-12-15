@@ -6,9 +6,9 @@
     --surface-2: #000000;
     --border: #FFFFFF;
     --border-strong: #FFFFFF;
-    --text: #f0f0f2;
-    --text-muted: #8a8f98;
-    --text-dim: #5a6069;
+    --text: #FFFFFF;
+    --text-muted: #FFFFFF;
+    --text-dim: #FFFFFF;
     --gold: var(--sor7ed-gold, #FFBA2E);
     --gold-soft: rgba(245,200,76,0.14);
     --purple: #8B5CF6;
@@ -60,3 +60,6 @@
 /* Shared black/charcoal/yellow SOR7ED system; semantic risk colours are retained. */
 .money-reset-app { --bg:#000; --bg-2:#000000; --surface:#000000; --surface-2:#000000; --border:#FFFFFF; --border-strong:#FFFFFF; --text:#fff; --text-muted:#FFFFFF; --text-dim:#FFFFFF; --purple:#FFBA2E; --purple-soft:#FFBA2E20; --gold-soft:#FFBA2E20; }
 .money-reset-app :is(h1,h2,h3,h4,h5,h6) { font-family:var(--font-anton),'Arial Narrow',sans-serif !important; font-weight:400 !important; text-transform:uppercase; letter-spacing:.01em !important; line-height:1.15 !important; }
+
+/* Shared SOR7ED page frame (15 Dec 2026): Roboto Light body like components/page/s7.css. */
+.money-reset-app { font-family: var(--font-guide-body), 'Roboto', system-ui, sans-serif; font-weight: 300; }
