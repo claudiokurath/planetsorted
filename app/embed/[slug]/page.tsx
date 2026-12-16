@@ -8,6 +8,7 @@ import { StandaloneAdhdTaxApp } from '@/components/StandaloneAdhdTaxApp'
 import { BiometricStateApp } from '@/components/BiometricStateApp'
 import { BrainDumpSorterApp } from '@/components/BrainDumpSorterApp'
 import { DecisionParalysisApp } from '@/components/DecisionParalysisApp'
+import { DoomBoxDecoderApp } from '@/components/DoomBoxDecoderApp'
 import { FinancialAutopilotApp } from '@/components/FinancialAutopilotApp'
 import { WeeklyWinsApp } from '@/components/WeeklyWinsApp'
 
@@ -28,6 +29,10 @@ const EMBEDDABLE = {
   'decision-paralysis-solver': {
     title: 'Decision Paralysis Solver',
     Component: DecisionParalysisApp,
+  },
+  'doom-box-decoder': {
+    title: 'Doom Box Decoder',
+    Component: DoomBoxDecoderApp,
   },
   'financial-autopilot': {
     title: 'Financial Autopilot',
