@@ -13,6 +13,7 @@ export const STANDALONE_ROUTES: Record<string, string> = {
   'brain-dump-sorter': '/brain-dump-sorter',
   'doom-box-decoder': '/doom-box-decoder',
   'friction-wallet': '/friction-wallet',
+  'memory-palace-builder': '/memory-palace-builder',
 }
 
 // These gated app routes render the inputs and results, while /tools/[slug]
@@ -26,6 +27,7 @@ export const INTERACTIVE_TOOL_ROUTES: Record<string, string> = {
   'brain-dump-sorter': '/embed/brain-dump-sorter',
   'doom-box-decoder': '/embed/doom-box-decoder',
   'friction-wallet': '/embed/friction-wallet',
+  'memory-palace-builder': '/embed/memory-palace-builder',
 }
 
 export function getToolRoute(slug: string): string {
