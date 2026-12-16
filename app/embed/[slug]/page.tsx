@@ -10,6 +10,7 @@ import { BrainDumpSorterApp } from '@/components/BrainDumpSorterApp'
 import { DecisionParalysisApp } from '@/components/DecisionParalysisApp'
 import { DoomBoxDecoderApp } from '@/components/DoomBoxDecoderApp'
 import { FinancialAutopilotApp } from '@/components/FinancialAutopilotApp'
+import { FrictionWalletApp } from '@/components/FrictionWalletApp'
 import { WeeklyWinsApp } from '@/components/WeeklyWinsApp'
 
 // Native tools are opened by the separate authenticated Button library.
@@ -37,6 +38,10 @@ const EMBEDDABLE = {
   'financial-autopilot': {
     title: 'Financial Autopilot',
     Component: FinancialAutopilotApp,
+  },
+  'friction-wallet': {
+    title: 'The Friction Wallet',
+    Component: FrictionWalletApp,
   },
   'weekly-wins-generator': {
     title: 'Weekly Wins Generator',
