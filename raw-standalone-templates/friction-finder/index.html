@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Friction Finder — SOR7ED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Jost:wght@300;400;500&display=swap" />
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #f2f2f2;
+      --muted: #8a8a8a;
+      --hairline: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.24);
+      --gold: #ffba2e;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: "Jost", system-ui, sans-serif; font-weight: 300; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    header, footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 6%; border-bottom: 1px solid var(--hairline); }
+    footer { border-top: 1px solid var(--hairline); border-bottom: none; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .logo, h1, h2 { font-family: "Anton", "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1.1; letter-spacing: 0.012em; margin: 0; }
+    .logo { font-size: 28px; color: #fff; text-decoration: none; letter-spacing: 0.04em; }
+    .logo em, .gold { color: var(--gold); font-style: normal; }
+    .sor7ed-pill { display: inline-flex; align-items: center; border: 1px solid rgba(255, 186, 46, 0.55); border-radius: 999px; padding: 5px 13px; color: var(--gold); font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1; }
+    .themed-idx { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+    main { width: min(90%, 1120px); margin: 0 auto; padding: 64px 0; min-height: calc(100vh - 130px); }
+    .grid { display: grid; grid-template-columns: 1fr 46%; gap: 6%; align-items: center; }
+    h1 { font-size: clamp(50px, 6.8vw, 88px); margin: 16px 0 24px; color: #fff; }
+    h2 { font-size: 28px; color: #fff; }
+    p { color: #d4d4d4; font-size: 18px; margin: 12px 0; }
+    section { padding: 32px; border: 1px solid var(--border); border-radius: 4px; background: #000; }
+    label { display: block; margin-top: 20px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    input, textarea { width: 100%; margin-top: 8px; padding: 14px 16px; background: #050505; color: var(--fg); border: 1px solid var(--hairline); border-radius: 4px; font-family: "Jost", sans-serif; font-size: 16px; font-weight: 300; }
+    input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    button { cursor: pointer; font-family: "Jost", sans-serif; font-size: 15px; border-radius: 4px; padding: 12px 18px; border: 1px solid var(--border); background: transparent; color: var(--fg); transition: border-color .15s, background .15s; }
+    button:hover { border-color: rgba(255,255,255,0.55); }
+    .primary { width: 100%; margin-top: 24px; padding: 16px; background: var(--gold); color: #000; border-color: var(--gold); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .option { width: 100%; text-align: left; margin-top: 12px; padding: 16px 18px; border-color: var(--hairline); display: block; }
+    .option:hover { border-color: var(--gold); background: rgba(255, 186, 46, 0.06); }
+    .bar { height: 2px; background: var(--hairline); margin: 14px 0 24px; }
+    .bar i { display: block; height: 100%; background: var(--gold); transition: width .25s; }
+    .step { border: 1px solid var(--hairline); padding: 16px; border-radius: 4px; margin-top: 12px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .step.done { border-color: var(--gold); opacity: 0.72; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+    .timer { font-family: "Anton", sans-serif; font-size: 40px; color: var(--gold); letter-spacing: 0.04em; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="#" onclick="showHome();return false;">SOR<em>7</em>ED</a>
+    <button onclick="showHistory()">Haunted List (<span id="count">0</span>)</button>
+  </header>
+  <main id="app"></main>
+  <footer>
+    <span>Worry less. Live more.</span>
+    <span>See it. Send it. SOR7ED.</span>
+  </footer>
+  <script>
+    const QUESTIONS = [
+      { text: "When you think about starting this task, what happens in your body?", options: ["Heavy, tired feeling—like I need to lie down", "Tight chest or stomach knot—anxiety response", "Restless energy—need to move or fidget", "Complete numbness—I feel nothing at all"] },
+      { text: "What feels most unclear about this task right now?", options: ["I genuinely do not know what the first step is", "I am missing a crucial piece of information", "I do not know what 'done' actually looks like", "Everything is clear—I just cannot make myself start"] },
+      { text: "If someone sat next to you right now, what would help most?", options: ["Breaking it into smaller, specific steps", "Emotional reassurance that it is safe to try", "Making it more interesting or gamified", "Just sitting there while I work (body doubling)"] },
+      { text: "How long has this task been haunting you?", options: ["A few hours—it is fresh", "A couple of days—starting to feel guilty", "Over a week—the shame is building", "So long I have stopped counting—it lives in my head"] }
+    ];
+    const STORAGE_KEY = "sor7ed_friction_sessions_v1";
+    let state = { task: "", note: "", step: 0, answers: [], timer: null, left: 120 };
+
+    function loadSessions() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } }
+    function saveSessions(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); updateCount(); }
+    function updateCount() { document.getElementById("count").textContent = loadSessions().length; }
+
+    function diagnose(task, a) {
+      const s = { missing_info: 0, overwhelm: 0, too_many_steps: 0, dopamine_deficit: 0 };
+      if (a[0]===0){s.too_many_steps+=2;s.overwhelm+=1;} else if(a[0]===1){s.overwhelm+=3;} else if(a[0]===2){s.dopamine_deficit+=3;} else {s.dopamine_deficit+=2;s.overwhelm+=2;}
+      if (a[1]===0){s.too_many_steps+=3;s.missing_info+=1;} else if(a[1]===1){s.missing_info+=4;} else if(a[1]===2){s.missing_info+=3;s.overwhelm+=1;} else {s.dopamine_deficit+=3;}
+      if (a[2]===0){s.too_many_steps+=3;} else if(a[2]===1){s.overwhelm+=3;} else if(a[2]===2){s.dopamine_deficit+=3;} else {s.dopamine_deficit+=2;s.too_many_steps+=1;}
+      if (a[3]>=2) s.overwhelm+=1;
+      const type = Object.entries(s).sort((x,y)=>y[1]-x[1])[0][0];
+      const map = {
+        missing_info: { headline: "MISSING INFORMATION — THE FOG WALL", micro: `Open a blank note and write one single question you need answered before "${task}" can move—then fetch only that answer.`, secs: 120, steps: ["Name the exact blank (60 sec)", "Fetch only that one piece (2 min)", "Define 'good enough done' (60 sec)"] },
+        overwhelm: { headline: "EMOTIONAL OVERWHELM — THE DREAD WALL", micro: `Open whatever file, tab, or room "${task}" lives in and look at it for 90 seconds without fixing anything.`, secs: 90, steps: ["Touch the haunted object (90 sec)", "Write the deliberately terrible draft (2 min)", "Pick a hard 5-minute stop (5 min)"] },
+        too_many_steps: { headline: "TOO MANY STEPS — THE MOUNTAIN WALL", micro: `Ignore the finish line for "${task}". Do only the physical setup move (open the tab or title a blank doc) and stop.`, secs: 120, steps: ["Do the zero-brain setup move (60 sec)", "Write only the next 3 tiny verbs (2 min)", "Cross off verb #1 only (3 min)"] },
+        dopamine_deficit: { headline: "DOPAMINE DEFICIT — THE FLATLINE WALL", micro: `Put on one upbeat track, start the 2-minute countdown, and race the clock to touch "${task}" before it hits zero.`, secs: 120, steps: ["Change the sensory channel (60 sec)", "Run a 2-minute speedrun sprint (2 min)", "Text a friend a 10-min finish ping (60 sec)"] }
+      };
+      const m = map[type];
+      return { id: Date.now(), task, type, headline: m.headline, micro: m.micro, secs: m.secs, steps: m.steps, done: [], status: "active", whatsapp: `SOR7ED — THE FRICTION FINDER\nTask: ${task}\nSnag: ${m.headline}\n\n2-MIN MICRO-STEP:\n${m.micro}\n\nSee it. Send it. SOR7ED.` };
+    }
+
+    function showHome() {
+      clearInterval(state.timer);
+      document.getElementById("app").innerHTML = `
+        <div class="grid">
+          <div>
+            <span class="sor7ed-pill">Mind · Tool</span>
+            <h1>The Friction<br /><em class="gold">Finder</em></h1>
+            <p>The task has become a haunted object. Same number of words. Somehow heavier.</p>
+            <p>Let’s find what’s in the way and give you one tiny move to make.</p>
+          </div>
+          <section>
+            <div class="themed-idx">01 / Diagnostic</div>
+            <h2>What’s haunting you?</h2>
+            <label>The task<input id="taskIn" placeholder="e.g. Reply to that email" /></label>
+            <label>Any context? (optional)<textarea id="noteIn" rows="3" placeholder="Anything getting in the way..."></textarea></label>
+            <button class="primary" onclick="startQuiz()">Find the friction →</button>
+          </section>
+        </div>`;
+    }
+
+    function startQuiz() {
+      const t = document.getElementById("taskIn").value.trim();
+      if (!t) return alert("Give the task a name first.");
+      state = { task: t, note: document.getElementById("noteIn").value.trim(), step: 0, answers: [], timer: null, left: 120 };
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.step];
+      document.getElementById("app").innerHTML = `
+        <section style="max-width:740px;margin:0 auto;">
+          <div class="themed-idx">Question ${state.step + 1} of 4 · ${state.task}</div>
+          <div class="bar"><i style="width:${(state.step+1)*25}%"></i></div>
+          <h2>${q.text}</h2>
+          ${q.options.map((o,i)=>`<button class="option" onclick="pick(${i})">${o}</button>`).join("")}
+        </section>`;
+    }
+
+    function pick(i) {
+      state.answers.push(i);
+      if (state.step < 3) { state.step++; return renderQuestion(); }
+      const session = diagnose(state.task, state.answers);
+      const list = loadSessions();
+      list.unshift(session);
+      saveSessions(list);
+      renderSession(session.id);
+    }
+
+    function renderSession(id) {
+      clearInterval(state.timer);
+      const list = loadSessions();
+      const s = list.find(x => x.id === id);
+      if (!s) return showHome();
+      state.left = s.secs;
+      document.getElementById("app").innerHTML = `
+        <div style="max-width:760px;margin:0 auto;">
+          <span class="sor7ed-pill">${s.status === "unblocked" ? "Unblocked" : "Active Snag"}</span>
+          <h1 style="font-size:clamp(38px,5vw,58px)">${s.headline}</h1>
+          <p>Task: <strong>${s.task}</strong></p>
+          <section style="margin-top:20px;">
+            <div class="themed-idx">02 / 2-Minute Micro-Step</div>
+            <p style="color:#fff;font-size:20px;">${s.micro}</p>
+            <div class="row">
+              <span class="timer" id="clock">${formatTime(state.left)}</span>
+              <button onclick="toggleTimer(${s.secs})">Start / Pause</button>
+              <button onclick="copyWA(${s.id})">Copy WhatsApp Protocol</button>
+              <button onclick="toggleStatus(${s.id})">${s.status === "unblocked" ? "Mark Active" : "Mark Unblocked"}</button>
+            </div>
+          </section>
+          <section style="margin-top:20px;">
+            <div class="themed-idx">03 / Unblocking Protocol</div>
+            ${s.steps.map((st,idx)=>`<div class="step ${s.done.includes(idx)?'done':''}" onclick="toggleStep(${s.id},${idx})"><span>${idx+1}. ${st}</span><span class="gold">${s.done.includes(idx)?'DONE':'OPEN'}</span></div>`).join("")}
+          </section>
+        </div>`;
+    }
+
+    function formatTime(sec) { const m = Math.floor(sec/60), r = sec%60; return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`; }
+    function toggleTimer(secs) {
+      if (state.timer) { clearInterval(state.timer); state.timer = null; return; }
+      if (state.left <= 0) state.left = secs;
+      state.timer = setInterval(() => {
+        state.left = Math.max(0, state.left - 1);
+        const el = document.getElementById("clock");
+        if (el) el.textContent = formatTime(state.left);
+        if (state.left === 0) { clearInterval(state.timer); state.timer = null; }
+      }, 1000);
+    }
+    function toggleStep(id, idx) {
+      const list = loadSessions(); const s = list.find(x=>x.id===id);
+      if (!s) return;
+      s.done = s.done.includes(idx) ? s.done.filter(x=>x!==idx) : [...s.done, idx];
+      saveSessions(list); renderSession(id);
+    }
+    function toggleStatus(id) {
+      const list = loadSessions(); const s = list.find(x=>x.id===id);
+      if (!s) return;
+      s.status = s.status === "unblocked" ? "active" : "unblocked";
+      saveSessions(list); renderSession(id);
+    }
+    function copyWA(id) {
+      const s = loadSessions().find(x=>x.id===id);
+      if (s) navigator.clipboard.writeText(s.whatsapp).then(()=>alert("WhatsApp protocol copied."));
+    }
+    function showHistory() {
+      clearInterval(state.timer);
+      const list = loadSessions();
+      document.getElementById("app").innerHTML = `
+        <div style="max-width:780px;margin:0 auto;">
+          <div class="themed-idx">Haunted List</div>
+          <h1>Saved Sessions</h1>
+          ${list.length ? list.map(s=>`<section style="margin-top:16px;cursor:pointer;" onclick="renderSession(${s.id})"><span class="sor7ed-pill">${s.status}</span><h2 style="margin-top:10px">${s.task}</h2><p>${s.headline}</p></section>`).join("") : "<p>No haunted tasks logged yet.</p>"}
+          <button class="primary" onclick="showHome()">Diagnose a task →</button>
+        </div>`;
+    }
+
+    updateCount();
+    showHome();
+  </script>
+</body>
+</html>
