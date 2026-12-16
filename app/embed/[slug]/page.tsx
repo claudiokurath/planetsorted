@@ -11,6 +11,7 @@ import { DecisionParalysisApp } from '@/components/DecisionParalysisApp'
 import { DoomBoxDecoderApp } from '@/components/DoomBoxDecoderApp'
 import { FinancialAutopilotApp } from '@/components/FinancialAutopilotApp'
 import { FrictionWalletApp } from '@/components/FrictionWalletApp'
+import { MemoryPalaceApp } from '@/components/MemoryPalaceApp'
 import { WeeklyWinsApp } from '@/components/WeeklyWinsApp'
 
 // Native tools are opened by the separate authenticated Button library.
@@ -42,6 +43,10 @@ const EMBEDDABLE = {
   'friction-wallet': {
     title: 'The Friction Wallet',
     Component: FrictionWalletApp,
+  },
+  'memory-palace-builder': {
+    title: 'The Memory Palace Builder',
+    Component: MemoryPalaceApp,
   },
   'weekly-wins-generator': {
     title: 'Weekly Wins Generator',
