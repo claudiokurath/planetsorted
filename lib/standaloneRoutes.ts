@@ -11,6 +11,7 @@ export const STANDALONE_ROUTES: Record<string, string> = {
   'decision-paralysis-solver': '/decision-paralysis-solver',
   'financial-autopilot': '/financial-autopilot',
   'brain-dump-sorter': '/brain-dump-sorter',
+  'doom-box-decoder': '/doom-box-decoder',
 }
 
 // These gated app routes render the inputs and results, while /tools/[slug]
@@ -22,6 +23,7 @@ export const INTERACTIVE_TOOL_ROUTES: Record<string, string> = {
   'decision-paralysis-solver': '/embed/decision-paralysis-solver',
   'financial-autopilot': '/embed/financial-autopilot',
   'brain-dump-sorter': '/embed/brain-dump-sorter',
+  'doom-box-decoder': '/embed/doom-box-decoder',
 }
 
 export function getToolRoute(slug: string): string {
