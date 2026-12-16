@@ -11,6 +11,7 @@ export const STANDALONE_ROUTES: Record<string, string> = {
   'decision-paralysis-solver': '/decision-paralysis-solver',
   'financial-autopilot': '/financial-autopilot',
   'brain-dump-sorter': '/brain-dump-sorter',
+  'guilt-free-boundary-builder': '/guilt-free-boundary-builder',
 }
 
 // These gated app routes render the inputs and results, while /tools/[slug]
@@ -22,6 +23,7 @@ export const INTERACTIVE_TOOL_ROUTES: Record<string, string> = {
   'decision-paralysis-solver': '/embed/decision-paralysis-solver',
   'financial-autopilot': '/embed/financial-autopilot',
   'brain-dump-sorter': '/embed/brain-dump-sorter',
+  'guilt-free-boundary-builder': '/embed/guilt-free-boundary-builder',
 }
 
 export function getToolRoute(slug: string): string {

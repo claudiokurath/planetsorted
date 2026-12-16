@@ -9,6 +9,7 @@ import { BiometricStateApp } from '@/components/BiometricStateApp'
 import { BrainDumpSorterApp } from '@/components/BrainDumpSorterApp'
 import { DecisionParalysisApp } from '@/components/DecisionParalysisApp'
 import { FinancialAutopilotApp } from '@/components/FinancialAutopilotApp'
+import { GuiltFreeBoundaryBuilderApp } from '@/components/GuiltFreeBoundaryBuilderApp'
 import { WeeklyWinsApp } from '@/components/WeeklyWinsApp'
 
 // Native tools are opened by the separate authenticated Button library.
@@ -32,6 +33,10 @@ const EMBEDDABLE = {
   'financial-autopilot': {
     title: 'Financial Autopilot',
     Component: FinancialAutopilotApp,
+  },
+  'guilt-free-boundary-builder': {
+    title: 'The Guilt-Free Boundary Builder',
+    Component: GuiltFreeBoundaryBuilderApp,
   },
   'weekly-wins-generator': {
     title: 'Weekly Wins Generator',
@@ -71,5 +76,13 @@ export default async function EmbedPage({ params, searchParams }: Props) {
   }
 
   const { Component } = entry
+  if (slug === 'guilt-free-boundary-builder') {
+    return (
+      <>
+        <LiveContentRefresh />
+        <GuiltFreeBoundaryBuilderApp accessGrant={access} />
+      </>
+    )
+  }
   return <><LiveContentRefresh /><Component /></>
 }
