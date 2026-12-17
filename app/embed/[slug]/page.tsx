@@ -11,6 +11,7 @@ import { DecisionParalysisApp } from '@/components/DecisionParalysisApp'
 import { DoomBoxDecoderApp } from '@/components/DoomBoxDecoderApp'
 import { FinancialAutopilotApp } from '@/components/FinancialAutopilotApp'
 import { FrictionWalletApp } from '@/components/FrictionWalletApp'
+import { GuiltFreeBoundaryBuilderApp } from '@/components/GuiltFreeBoundaryBuilderApp'
 import { MemoryPalaceApp } from '@/components/MemoryPalaceApp'
 import { WeeklyWinsApp } from '@/components/WeeklyWinsApp'
 
@@ -43,6 +44,10 @@ const EMBEDDABLE = {
   'friction-wallet': {
     title: 'The Friction Wallet',
     Component: FrictionWalletApp,
+  },
+  'guilt-free-boundary-builder': {
+    title: 'The Guilt-Free Boundary Builder',
+    Component: GuiltFreeBoundaryBuilderApp,
   },
   'memory-palace-builder': {
     title: 'The Memory Palace Builder',
@@ -86,5 +91,13 @@ export default async function EmbedPage({ params, searchParams }: Props) {
   }
 
   const { Component } = entry
+  if (slug === 'guilt-free-boundary-builder') {
+    return (
+      <>
+        <LiveContentRefresh />
+        <GuiltFreeBoundaryBuilderApp accessGrant={access} />
+      </>
+    )
+  }
   return <><LiveContentRefresh /><Component /></>
 }
