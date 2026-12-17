@@ -82,7 +82,9 @@ export function GuiltFreeBoundaryBuilderApp({
   const [yourName, setYourName] = useState('')
 
   const [current, setCurrent] = useState<BoundaryResult | null>(null)
-  const [saved, setSaved] = useState<BoundaryResult[]>([])
+  const [saved, setSaved] = useState<BoundaryResult[]>(() =>
+    loadSavedBoundaries()
+  )
   const [generating, setGenerating] = useState(false)
   const [regeneratingTone, setRegeneratingTone] = useState<Tone | null>(null)
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
@@ -96,10 +98,6 @@ export function GuiltFreeBoundaryBuilderApp({
   const counterId = useId()
   const theirNameId = useId()
   const yourNameId = useId()
-
-  useEffect(() => {
-    setSaved(loadSavedBoundaries())
-  }, [])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -405,7 +403,7 @@ export function GuiltFreeBoundaryBuilderApp({
                     : 'border-[#2A2A2A] bg-[#141414] text-white hover:border-[#FFBA2E]'
                 }`}
               >
-                Saved ({saved.length})
+                Saved (<span suppressHydrationWarning>{saved.length}</span>)
               </button>
             </div>
 

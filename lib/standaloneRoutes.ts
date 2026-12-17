@@ -12,7 +12,9 @@ export const STANDALONE_ROUTES: Record<string, string> = {
   'financial-autopilot': '/financial-autopilot',
   'brain-dump-sorter': '/brain-dump-sorter',
   'doom-box-decoder': '/doom-box-decoder',
+  'friction-wallet': '/friction-wallet',
   'guilt-free-boundary-builder': '/guilt-free-boundary-builder',
+  'memory-palace-builder': '/memory-palace-builder',
 }
 
 // These gated app routes render the inputs and results, while /tools/[slug]
@@ -25,7 +27,9 @@ export const INTERACTIVE_TOOL_ROUTES: Record<string, string> = {
   'financial-autopilot': '/embed/financial-autopilot',
   'brain-dump-sorter': '/embed/brain-dump-sorter',
   'doom-box-decoder': '/embed/doom-box-decoder',
+  'friction-wallet': '/embed/friction-wallet',
   'guilt-free-boundary-builder': '/embed/guilt-free-boundary-builder',
+  'memory-palace-builder': '/embed/memory-palace-builder',
 }
 
 export function getToolRoute(slug: string): string {
